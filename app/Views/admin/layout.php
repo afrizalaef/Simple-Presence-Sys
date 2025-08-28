@@ -111,10 +111,10 @@
                             <a href="<?= base_url('admin/role'); ?>"> Data Role </a>
                         </li>
                         <li>
-                            <a href="<?= base_url('admin/atur_presensi'); ?>"> Atur Presensi </a>
+                            <a href="<?= base_url('admin/atur_presensi'); ?>"> Atur Libur Presensi </a>
                         </li>
                         <li>
-                            <a href="<?= base_url('admin/info_presensi'); ?>"> Info Presensi </a>
+                            <a href="<?= base_url('admin/info_presensi'); ?>"> Lokasi Presensi </a>
                         </li>
                     </ul>
                 </li>
@@ -213,7 +213,7 @@
                                     <i class="lni lni-chevron-left me-2"></i> Menu
                                 </button>
                             </div>
-                            <!-- <div class="header-search d-none d-md-flex"> ###search disabled for future references###
+                            <!-- <div class="header-search d-none d-md-flex">           ###search disabled for future references###
                                 <form action="#">
                                     <input type="text" placeholder="Search..." />
                                     <button><i class="lni lni-search-alt"></i></button>
@@ -235,7 +235,7 @@
                                             </div>
                                             <div>
                                                 <h6 class="fw-500 text-uppercase"><?= session()->get('username') ?></h6>
-                                                <p><?= session()->get('role_id') ?></p>
+                                                <p><?= session()->get('role') ?></p>
                                             </div>
                                         </div>
                                     </div>
@@ -298,7 +298,7 @@
                     <div class="col-md-6 order-last order-md-first">
                         <div class="copyright text-center text-md-start">
                             <p class="text-sm">
-                                Designed and Developed by
+                                Design by
                                 <a href="https://plainadmin.com" rel="nofollow" target="_blank">
                                     PlainAdmin
                                 </a>

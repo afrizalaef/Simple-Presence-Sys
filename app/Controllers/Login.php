@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\LoginModel;
+use App\Models\RoleModel;
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 
@@ -29,6 +30,7 @@ class Login extends BaseController
         } else {
             $session = session();
             $loginModel = new LoginModel;
+            $roleModel = new RoleModel;  //added
 
             $username = $this->request->getVar('username');
             $password = $this->request->getVar('password');
@@ -40,10 +42,14 @@ class Login extends BaseController
 
                 if ($passwordCek) { //learn this and below
 
+                    $roleData = $roleModel->find($usernameCek['role']); //Added
+                    $roleName = $roleData['role'] ?? 'UNKNOWN';
+
                     $session_data = [
                         'username' => $usernameCek['username'],
                         'logged_in' => TRUE,
                         'role_id' => $usernameCek['role'],
+                        'role' => $roleName, //added
                         'id_pegawai' => $usernameCek['id_pegawai'], //username cek formely id
                     ];
                     $session->set($session_data);

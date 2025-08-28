@@ -178,7 +178,7 @@
                                             </div>
                                             <div>
                                                 <h6 class="fw-500 text-uppercase"><?= session()->get('username') ?></h6>
-                                                <p><?= session()->get('role_id') ?></p>
+                                                <p><?= session()->get('role') ?></p>
                                             </div>
                                         </div>
                                     </div>

@@ -31,7 +31,7 @@
                 <td><?= $inpres['tipe_lokasi']; ?></td>
                 <td>
                     <a href="<?= base_url('admin/info_presensi/detail/' . $inpres['id']); ?>" class="badge bg-primary">Detail</a>
-                    <a href="<?= base_url('admin/info_presensi/edit/' . $inpres['id']); ?>" class="badge bg-primary">Ubah</a>
+                    <a href="<?= base_url('admin/info_presensi/edit/' . $inpres['id']); ?>" class="badge bg-warning">Ubah</a>
                     <a href="<?= base_url('admin/info_presensi/delete/' . $inpres['id']); ?>" class="badge bg-danger tombol-hapus">Hapus</a>
                 </td>
             </tr>

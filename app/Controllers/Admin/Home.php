@@ -12,7 +12,7 @@ class Home extends BaseController
 {
     public function index()
     {
-        date_default_timezone_set('Asia/Jakarta');
+        date_default_timezone_set('Asia/Jakarta'); ## Graph Table Stuff ##
         $pegawai_model = new PegawaiModel();
         $presensi_model = new PresensiModel();
         $ketidakhadiran = new KetidakhadiranModel();
@@ -23,6 +23,6 @@ class Home extends BaseController
             'total_hadir' => $presensi_model->where('tanggal_masuk', date('Y-m-d'))->countAllResults(),
             'ketidakhadiran' => $ketidakhadiran->where('tanggal', date('Y-m-d'))->countAllResults(),
         ];
-        return view('admin/home', $data); //ambil data diatas
+        return view('admin/home', $data);
     }
 }
