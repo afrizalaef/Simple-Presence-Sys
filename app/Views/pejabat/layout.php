@@ -53,31 +53,7 @@
                 </li>
 
                 <li class="nav-item mb-2">
-                    <a href="invoice.html">
-                        <span class="icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users-group">
-                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                                <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-                                <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" />
-                                <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-                                <path d="M17 10h2a2 2 0 0 1 2 2v1" />
-                                <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
-                                <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
-                            </svg>
-                        </span>
-                        <span class="text">Data Pegawai</span>
-                    </a>
-                </li>
-
-                <li class="nav-item nav-item-has-children mb-2">
-                    <a
-                        href="#0"
-                        class="collapsed"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#ddmenu_1"
-                        aria-controls="ddmenu_1"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
+                    <a href="<?= base_url('pejabat/rekap_presensi'); ?>">
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-list-check">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -91,18 +67,10 @@
                         </span>
                         <span class="text">Rekap Presensi</span>
                     </a>
-                    <ul id="ddmenu_1" class="collapse dropdown-nav">
-                        <li>
-                            <a href="index.html"> Rekap Harian </a>
-                        </li>
-                        <li>
-                            <a href="index.html"> Rekap Bulanan </a>
-                        </li>
-                    </ul>
                 </li>
 
                 <li class="nav-item mb-2">
-                    <a href="invoice.html">
+                    <a href="<?= base_url('pejabat/ketidakhadiran'); ?>">
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-x">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -112,12 +80,42 @@
                                 <path d="M17 22l5 -5" />
                             </svg>
                         </span>
-                        <span class="text">Ketidakhadiran</span>
+                        <span class="text">Pengajuan Cuti / Izin</span>
+                    </a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a href="<?= base_url('pejabat/evaluasi'); ?>">
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-chart-line">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M4 19l16 0" />
+                                <path d="M4 15l4 -6l4 2l4 -5l4 4" />
+                            </svg>
+                        </span>
+                        <span class="text">Evaluasi</span>
+                    </a>
+                </li>
+
+                <li class="nav-item mb-2">
+                    <a href="<?= base_url('pejabat/penugasan'); ?>">
+                        <span class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users-group">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M10 13a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M8 21v-1a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v1" />
+                                <path d="M15 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M17 10h2a2 2 0 0 1 2 2v1" />
+                                <path d="M5 5a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
+                            </svg>
+                        </span>
+                        <span class="text">Penugasan</span>
                     </a>
                 </li>
 
                 <li class="nav-item mb-2"> <!-- Might move later-->
-                    <a href="invoice.html">
+                    <a href="<?= site_url('/logout') ?>" onclick="return confirm('Anda yakin akan logout?');">
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-logout">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -147,7 +145,7 @@
                         <div class="header-left d-flex align-items-center">
                             <div class="menu-toggle-btn mr-15">
                                 <button id="menu-toggle" class="main-btn primary-btn btn-hover">
-                                    <i class="lni lni-chevron-left me-2"></i> Menu
+                                    <i class="lni lni-chevron-left me-2"></i> Sub-Menu
                                 </button>
                             </div>
                             <!-- <div class="header-search d-none d-md-flex"> ###search disabled for future references###
@@ -248,7 +246,7 @@
                     <div class="col-md-6 order-last order-md-first">
                         <div class="copyright text-center text-md-start">
                             <p class="text-sm">
-                                Designed and Developed by
+                                Design by
                                 <a href="https://plainadmin.com" rel="nofollow" target="_blank">
                                     PlainAdmin
                                 </a>

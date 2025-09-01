@@ -82,6 +82,7 @@
                         <span class="text">Rekap Presensi</span>
                     </a>
                 </li>
+
                 <li class="nav-item mb-2">
                     <a href="<?= base_url('pegawai/ketidakhadiran'); ?>">
                         <span class="icon">
@@ -109,7 +110,7 @@
                     </a>
                 </li>
                 <li class="nav-item mb-2">
-                    <a href="<?= base_url('pegawai/performa'); ?>">
+                    <a href="<?= base_url('pegawai/tugas'); ?>">
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-checklist">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
