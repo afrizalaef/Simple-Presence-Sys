@@ -31,9 +31,11 @@
             <div class="input-style-1">
                 <label>Jabatan</label>
                 <select name="jabatan" class="form-control <?= ($validation->hasError('jabatan')) ? 'is-invalid' : '' ?>">
-                    <option value="<?= $pegawai['jabatan']; ?>"><?= $pegawai['jabatan']; ?></option>
                     <?php foreach ($jabatan as $jab) : ?>
-                        <option value="<?= $jab['id']; ?>"><?= $jab['jabatan']; ?></option>
+                        <option value="<?= $jab['id']; ?>"
+                            <?= ($pegawai['jabatan'] == $jab(['id']) ? 'selected' : '') ?>>
+                            <?= $jab['jabatan']; ?>
+                        </option>
                     <?php endforeach ?>
                 </select>
                 <div class="invalid-feedback"><?= $validation->getError('jabatan') ?></div>
@@ -42,8 +44,11 @@
             <div class="input-style-1">
                 <label>Lokasi Presensi</label>
                 <select name="info_presensi" class="form-control <?= ($validation->hasError('info_presensi')) ? 'is-invalid' : '' ?>">
-                    <?php foreach ($info_presensi as $inpres) : ?>
-                        <option value="<?= $inpres['id']; ?>"><?= $inpres['nama_lokasi']; ?></option>
+                    <?php foreach ($info_presensi as $lok) : ?>
+                        <option value="<?= $lok['id']; ?>"
+                            <?= ($pegawai['info_presensi'] == $lok['id']) ? 'selected' : '' ?>>
+                            <?= $lok['nama_lokasi']; ?>
+                        </option>
                     <?php endforeach ?>
                 </select>
                 <div class="invalid-feedback"><?= $validation->getError('info_presensi') ?></div>

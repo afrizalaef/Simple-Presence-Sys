@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\Admin;
+namespace App\Controllers\Pejabat;
 
 use App\Controllers\BaseController;
 use App\Models\KetidakhadiranModel;
