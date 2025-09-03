@@ -56,14 +56,14 @@ class Ketidakhadiran extends BaseController
                 ],
             ],
 
-            // 'file' => [
-            //     'rules' => 'uploaded[file]|max_size[file,10240]|mime_in[file,image/png,image/jpeg,image/jpg,application/pdf]',
-            //     'errors' => [
-            //         'uploaded' => "File bukti Wajib Diupload",
-            //         'max_size' => "Ukuran foto melebihi 10MB",
-            //         'mime_in' => "Mohon upload dalam format PNG, JPEG atau PDF",
-            //     ],
-            // ]
+            'file' => [
+                'rules' => 'uploaded[file]|max_size[file,10240]|mime_in[file,image/png,image/jpeg,image/jpg,application/pdf]',
+                'errors' => [
+                    'uploaded' => "File bukti Wajib Diupload",
+                    'max_size' => "Ukuran foto melebihi 10MB",
+                    'mime_in' => "Mohon upload dalam format PNG, JPEG atau PDF",
+                ],
+            ]
 
         ];
 

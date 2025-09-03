@@ -22,7 +22,7 @@
                 <i class="lni lni-checkmark-circle"></i>
             </div>
             <div class="content">
-                <h6 class="mb-10">Penugasan</h6>
+                <h6 class="mb-10">Tugas</h6>
                 <h3 class="text-bold mb-10">0</h3>
             </div>
         </div>

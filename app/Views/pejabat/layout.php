@@ -110,7 +110,7 @@
                                 <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
                             </svg>
                         </span>
-                        <span class="text">Penugasan</span>
+                        <span class="text">Tugas</span>
                     </a>
                 </li>
 

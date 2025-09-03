@@ -7,6 +7,8 @@ use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\PresensiModel;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
 
 class RekapPresensi extends BaseController
 {
@@ -24,17 +26,31 @@ class RekapPresensi extends BaseController
 
             if (isset($_GET['export'])) {
                 $rekap_presensi = $presensiModel->rekap_presensi_pegawai_filter($filter_tanggal);
+
                 $spreadsheet = new Spreadsheet();
                 $activeWorksheet = $spreadsheet->getActiveSheet();
 
                 $spreadsheet->getActiveSheet()->mergeCells('A1:H1');
-                $spreadsheet->getActiveSheet()->mergeCells('A4:B4');
-                $spreadsheet->getActiveSheet()->mergeCells('C4:E4');
+                $spreadsheet->getActiveSheet()->mergeCells('A3:B3');
+                $spreadsheet->getActiveSheet()->mergeCells('C3:E3');
 
                 $activeWorksheet->setCellValue('A1', 'Rekap Presensi Harian');
-                $activeWorksheet->setCellValue('A4', 'Tanggal : ');
-                $activeWorksheet->setCellValue('C4', $filter_tanggal);
+                $activeWorksheet->setCellValue('A3', 'Tanggal : ');
+                $activeWorksheet->setCellValue('C3', $filter_tanggal);
 
+                //set table header
+                $spreadsheet->getActiveSheet()->getStyle('A5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('B5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('C5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('D5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('E5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('F5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('G5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('H5')->getFont()->setBold(true);
+
+                //insert align?
+
+                //set table value
                 $activeWorksheet->setCellValue('A5', 'No');
                 $activeWorksheet->setCellValue('B5', 'Nama Pegawai');
                 $activeWorksheet->setCellValue('C5', 'Tanggal Masuk');
@@ -45,20 +61,15 @@ class RekapPresensi extends BaseController
                 $activeWorksheet->setCellValue('H5', 'Total Terlambat');
 
                 $spreadsheet->getActiveSheet()->getStyle('A1')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('A4')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('A5')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('B5')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('C5')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('D5')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('E5')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('F5')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('G5')->getFont()->setBold(true);
-                $spreadsheet->getActiveSheet()->getStyle('H5')->getFont()->setBold(true);
+                $spreadsheet->getActiveSheet()->getStyle('A3')->getFont()->setBold(true);
+
 
                 $rows = 6;
                 $no = 1;
 
-                $activeWorksheet->setCellValue('A4', 'Tanggal');
+                $activeWorksheet->setCellValue('A3', 'Tanggal');
+
+                $activeWorksheet->freezePane('A6');
 
                 foreach ($rekap_presensi as $rekap) {
 
@@ -91,6 +102,31 @@ class RekapPresensi extends BaseController
 
                     $rows++;
                 }
+
+                $dataEndRow = $rows - 1;
+
+                //auto size coloumn
+                foreach (range('A', 'H') as $col) {
+                    $activeWorksheet->getColumnDimension($col)->setAutoSize(true);
+                }
+
+                //Border
+                $borderStyle = [
+                    'borders' => [
+                        'allBorders' => [
+                            'borderStyle' => Border::BORDER_THIN,
+                        ]
+                    ]
+                ];
+
+                //border-header
+                $activeWorksheet->getStyle('A5:H5')->applyFromArray($borderStyle);
+
+                //border-leftmost
+                $activeWorksheet->getStyle('A6:A' . $dataEndRow)->applyFromArray($borderStyle);
+
+                //entire border
+                $activeWorksheet->getStyle('A5:H' . $dataEndRow)->applyFromArray($borderStyle);
 
                 // redirect output to client browser : TLDR Print
                 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
