@@ -80,5 +80,21 @@ $routes->post('pegawai/presensi_keluar_aksi/(:segment)', 'Pegawai\Home::presensi
 //Route Pejabat
 
 $routes->get('pejabat/home', 'Pejabat\Home::index', ['filter' => 'pejabatFilter']);
-$routes->get('admin/info_presensi/detail/(:segment)', 'Admin\InfoPresensi::detail/$1', ['filter' => 'pejabatFilter']);
-$routes->get('admin/data_pegawai/detail/(:segment)', 'Admin\DataPegawai::detail/$1', ['filter' => 'pejabatFilter']);
+$routes->get('admin/info_presensi/detail/(:segment)', 'Pejabat\InfoPresensi::detail/$1', ['filter' => 'pejabatFilter']);
+$routes->get('admin/data_pejabat/detail/(:segment)', 'Pejabat\DataPejabat::detail/$1', ['filter' => 'pejabatFilter']);
+
+$routes->post('pejabat/presensi_masuk', 'Pejabat\Home::presensi_masuk', ['filter' => 'pejabatFilter']);
+$routes->post('pejabat/presensi_masuk_aksi', 'Pejabat\Home::presensi_masuk_aksi', ['filter' => 'pejabatFilter']);
+
+$routes->get('pejabat/rekap_presensi', 'Pejabat\RekapPresensi::index', ['filter' => 'pejabatFilter']);
+
+$routes->get('pejabat/ketidakhadiran', 'Pejabat\Ketidakhadiran::index', ['filter' => 'pejabatFilter']);
+$routes->get('pejabat/ketidakhadiran/create', 'Pejabat\Ketidakhadiran::create', ['filter' => 'pejabatFilter']); //admin or pejabat filter?
+$routes->post('pejabat/ketidakhadiran/store', 'Pejabat\Ketidakhadiran::store', ['filter' => 'pejabatFilter']);
+$routes->get('pejabat/ketidakhadiran/edit/(:segment)', 'Pejabat\Ketidakhadiran::edit/$1', ['filter' => 'pejabatFilter']);
+$routes->post('pejabat/ketidakhadiran/update/(:segment)', 'Pejabat\Ketidakhadiran::update/$1', ['filter' => 'pejabatFilter']);
+$routes->get('pejabat/ketidakhadiran/delete/(:segment)', 'Pejabat\Ketidakhadiran::delete/$1', ['filter' => 'pejabatFilter']);
+$routes->get('pejabat/ketidakhadiran/detail/(:segment)', 'Pejabat\Ketidakhadiran::detail/$1', ['filter' => 'pejabatFilter']);
+
+$routes->post('pejabat/presensi_keluar/(:segment)', 'Pejabat\Home::presensi_keluar/$1', ['filter' => 'pejabatFilter']);
+$routes->post('pejabat/presensi_keluar_aksi/(:segment)', 'Pejabat\Home::presensi_keluar_aksi/$1', ['filter' => 'pejabatFilter']);
