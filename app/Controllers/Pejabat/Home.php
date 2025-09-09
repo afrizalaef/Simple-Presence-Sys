@@ -67,7 +67,7 @@ class Home extends BaseController
         //radius turned : off
         // if ($jarak_meter > $radius) {
         //     session()->setFlashdata('gagal', 'Diluar radius kantor');
-        //     return redirect()->to(base_url('pegawai/home'));
+        //     return redirect()->to(base_url('pejabat/home'));
         // } else {
 
         $data = [
@@ -76,7 +76,7 @@ class Home extends BaseController
             'tanggal_masuk' => $this->request->getPost('tanggal_masuk'),
             'jam_masuk' => $this->request->getPost('jam_masuk'),
         ];
-        return view('pegawai/ambil_info', $data);
+        return view('pejabat/ambil_info', $data);
         // }
     }
 
@@ -95,8 +95,8 @@ class Home extends BaseController
 
         //Cek Eksistensi Data Pegawai
         if (!$pegawai) {
-            session()->setFlashdata('gagal', 'Pegawai tidak ditemukan');
-            return redirect()->to(base_url('pegawai/home'));
+            session()->setFlashdata('gagal', 'User tidak ditemukan');
+            return redirect()->to(base_url('pejabat/home'));
         }
 
         //Jabatan security check
@@ -114,7 +114,7 @@ class Home extends BaseController
         //Cek apakah sekarang weekend?
         if ($isWeekend && !$pegawai['weekend_allowed']) { //Error here (No Feedback)
             session()->setFlashdata('gagal', 'Presensi ditolak: Hari Libur Akhir Pekan');
-            return redirect()->to(base_url('pegawai/home'));
+            return redirect()->to(base_url('pejabat/home'));
         }
 
         //cek apakah hari ini hari libur dan security logged in
@@ -124,10 +124,10 @@ class Home extends BaseController
         if ($holiday) {
             if ($holiday['is_national']) {
                 session()->setFlashdata('gagal', 'Presensi ditolak: Hari Libur Nasional');
-                return redirect()->to(base_url('pegawai/home'));
+                return redirect()->to(base_url('pejabat/home'));
             } elseif (!$isSecurity) {
                 session()->setFlashdata('gagal', 'Presensi ditolak: Hari Libur Staf');
-                return redirect()->to(base_url('pegawai/home'));
+                return redirect()->to(base_url('pejabat/home'));
             }
         }
 
@@ -158,7 +158,7 @@ class Home extends BaseController
         ]);
 
         session()->setFlashdata('sukses', 'Presensi Masuk berhasil!');
-        return redirect()->to(base_url('pegawai/home'));
+        return redirect()->to(base_url('pejabat/home'));
     }
 
     public function presensi_keluar($id) //method to capture presence inputs
@@ -177,7 +177,7 @@ class Home extends BaseController
         //radius probbly here
         // if ($jarak_meter > $radius) {
         //     session()->setFlashdata('gagal', 'Diluar radius kantor');
-        //     return redirect()->to(base_url('pegawai/home'));
+        //     return redirect()->to(base_url('pejabat/home'));
         // } else {
 
         $data = [
@@ -186,7 +186,7 @@ class Home extends BaseController
             'tanggal_keluar' => $this->request->getPost('tanggal_keluar'),
             'jam_keluar' => $this->request->getPost('jam_keluar'),
         ];
-        return view('pegawai/ambil_info_keluar', $data);
+        return view('pejabat/ambil_info_keluar', $data);
         // }
     }
 
@@ -214,6 +214,6 @@ class Home extends BaseController
 
         session()->setFlashdata('sukses', 'Presensi keluar berhasil!');
 
-        return redirect()->to(base_url('pegawai/home'));
+        return redirect()->to(base_url('pejabat/home'));
     }
 }
