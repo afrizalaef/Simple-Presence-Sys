@@ -3,10 +3,10 @@
 namespace App\Controllers\Pegawai;
 
 use App\Controllers\BaseController;
-use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\InfoPresensiModel;
 use App\Models\PegawaiModel;
 use App\Models\PresensiModel;
+use CodeIgniter\HTTP\ResponseInterface;
 use Config\App;
 
 class Home extends BaseController

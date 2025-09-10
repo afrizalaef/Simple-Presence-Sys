@@ -3,11 +3,12 @@
 namespace App\Controllers\Pejabat;
 
 use App\Controllers\BaseController;
-use App\Models\KetidakhadiranModel;
 use App\Models\PegawaiModel;
 use App\Models\PresensiModel;
 use App\Models\InfoPresensiModel;
 use CodeIgniter\HTTP\ResponseInterface;
+use Config\App;
+// use App\Models\KetidakhadiranModel;
 
 class Home extends BaseController
 {

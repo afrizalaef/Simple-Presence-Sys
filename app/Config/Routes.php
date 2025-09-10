@@ -58,7 +58,9 @@ $routes->get('admin/ketidakhadiran', 'Admin\Ketidakhadiran::index', ['filter' =>
 $routes->get('admin/approval_ketidakhadiran/(:segment)', 'Admin\Ketidakhadiran::approval/$1', ['filter' => 'adminFilter']);
 
 //Route Pegawai
+
 $routes->get('pegawai/home', 'Pegawai\Home::index', ['filter' => 'pegawaiFilter']);
+
 $routes->post('pegawai/presensi_masuk', 'Pegawai\Home::presensi_masuk', ['filter' => 'pegawaiFilter']);
 $routes->post('pegawai/presensi_masuk_aksi', 'Pegawai\Home::presensi_masuk_aksi', ['filter' => 'pegawaiFilter']);
 
@@ -67,7 +69,7 @@ $routes->post('pegawai/presensi_masuk_aksi', 'Pegawai\Home::presensi_masuk_aksi'
 $routes->get('pegawai/rekap_presensi', 'Pegawai\RekapPresensi::index', ['filter' => 'pegawaiFilter']);
 
 $routes->get('pegawai/ketidakhadiran', 'Pegawai\Ketidakhadiran::index', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/ketidakhadiran/create', 'Pegawai\Ketidakhadiran::create', ['filter' => 'pegawaiFilter']); //admin or pegawai filter?
+$routes->get('pegawai/ketidakhadiran/create', 'Pegawai\Ketidakhadiran::create', ['filter' => 'pegawaiFilter']);
 $routes->post('pegawai/ketidakhadiran/store', 'Pegawai\Ketidakhadiran::store', ['filter' => 'pegawaiFilter']);
 $routes->get('pegawai/ketidakhadiran/edit/(:segment)', 'Pegawai\Ketidakhadiran::edit/$1', ['filter' => 'pegawaiFilter']);
 $routes->post('pegawai/ketidakhadiran/update/(:segment)', 'Pegawai\Ketidakhadiran::update/$1', ['filter' => 'pegawaiFilter']);
@@ -80,16 +82,18 @@ $routes->post('pegawai/presensi_keluar_aksi/(:segment)', 'Pegawai\Home::presensi
 //Route Pejabat
 
 $routes->get('pejabat/home', 'Pejabat\Home::index', ['filter' => 'pejabatFilter']);
-$routes->get('admin/info_presensi/detail/(:segment)', 'Pejabat\InfoPresensi::detail/$1', ['filter' => 'pejabatFilter']);
-$routes->get('admin/data_pejabat/detail/(:segment)', 'Pejabat\DataPejabat::detail/$1', ['filter' => 'pejabatFilter']);
 
 $routes->post('pejabat/presensi_masuk', 'Pejabat\Home::presensi_masuk', ['filter' => 'pejabatFilter']);
 $routes->post('pejabat/presensi_masuk_aksi', 'Pejabat\Home::presensi_masuk_aksi', ['filter' => 'pejabatFilter']);
 
+$routes->get('pejabat/info_presensi/detail/(:segment)', 'Pejabat\InfoPresensi::detail/$1', ['filter' => 'pejabatFilter']);
+
+// $routes->get('pejabat/data_pejabat/detail/(:segment)', 'Pejabat\DataPejabat::detail/$1', ['filter' => 'pejabatFilter']);
+
 $routes->get('pejabat/rekap_presensi', 'Pejabat\RekapPresensi::index', ['filter' => 'pejabatFilter']);
 
 $routes->get('pejabat/ketidakhadiran', 'Pejabat\Ketidakhadiran::index', ['filter' => 'pejabatFilter']);
-$routes->get('pejabat/ketidakhadiran/create', 'Pejabat\Ketidakhadiran::create', ['filter' => 'pejabatFilter']); //admin or pejabat filter?
+$routes->get('pejabat/ketidakhadiran/create', 'Pejabat\Ketidakhadiran::create', ['filter' => 'pejabatFilter']);
 $routes->post('pejabat/ketidakhadiran/store', 'Pejabat\Ketidakhadiran::store', ['filter' => 'pejabatFilter']);
 $routes->get('pejabat/ketidakhadiran/edit/(:segment)', 'Pejabat\Ketidakhadiran::edit/$1', ['filter' => 'pejabatFilter']);
 $routes->post('pejabat/ketidakhadiran/update/(:segment)', 'Pejabat\Ketidakhadiran::update/$1', ['filter' => 'pejabatFilter']);
@@ -98,3 +102,10 @@ $routes->get('pejabat/ketidakhadiran/detail/(:segment)', 'Pejabat\Ketidakhadiran
 
 $routes->post('pejabat/presensi_keluar/(:segment)', 'Pejabat\Home::presensi_keluar/$1', ['filter' => 'pejabatFilter']);
 $routes->post('pejabat/presensi_keluar_aksi/(:segment)', 'Pejabat\Home::presensi_keluar_aksi/$1', ['filter' => 'pejabatFilter']);
+
+// $routes->post('pejabat/___/create', 'Pejabat\___::create', ['filter' => 'pejabatFilter']);
+// $routes->post('pejabat/___/store', 'Pejabat\___::store', ['filter' => 'pejabatFilter']);
+// $routes->post('pejabat/___/edit(:segment)', 'Pejabat\___::edit/$1', ['filter' => 'pejabatFilter']);
+// $routes->post('pejabat/___/update(:segment)', 'Pejabat\___::update/$1', ['filter' => 'pejabatFilter']);
+// $routes->post('pejabat/___/delete(:segment)', 'Pejabat\___::delete/$1', ['filter' => 'pejabatFilter']);
+// $routes->post('pejabat/___/detail(:segment)', 'Pejabat\___::detail/$1', ['filter' => 'pejabatFilter']);
