@@ -191,29 +191,77 @@ class Home extends BaseController
         // }
     }
 
-    public function presensi_keluar_aksi($id) //nt_chcked
+    // public function presensi_keluar_aksi($id) //nt_chcked
+    // {
+    //     $request = \Config\Services::request();
+    //     $tanggal_keluar = $request->getPost('tanggal_keluar');
+    //     $jam_keluar = $request->getPost('jam_keluar');
+    //     $foto_keluar = $request->getPost('foto_keluar');
+
+    //     $foto_keluar = str_replace('data:image/jpeg;base64', '', $foto_keluar);
+    //     $foto_keluar = base64_decode($foto_keluar);
+
+    //     //format file upload foto
+    //     $foto_dir = 'uploads/' . $id . '_' . time() . '.jpg';
+    //     $nama_foto = $id . '_' . time() . '.jpg';
+    //     file_put_contents($foto_dir, $foto_keluar);
+
+    //     $presensi_model = new PresensiModel(); //might
+    //     $presensi_model->update($id, [
+    //         'tanggal_keluar' => $tanggal_keluar,
+    //         'jam_keluar' => $jam_keluar,
+    //         'foto_keluar' => $nama_foto
+    //     ]);
+
+    //     session()->setFlashdata('sukses', 'Presensi keluar berhasil!');
+
+    //     return redirect()->to(base_url('pejabat/home'));
+    // }
+
+    public function presensi_aksi()
     {
         $request = \Config\Services::request();
-        $tanggal_keluar = $request->getPost('tanggal_keluar');
-        $jam_keluar = $request->getPost('jam_keluar');
-        $foto_keluar = $request->getPost('foto_keluar');
+        $id_pegawai = $request->getPost('id_pegawai');
+        $foto       = $request->getPost('foto'); // use same field for both
 
-        $foto_keluar = str_replace('data:image/jpeg;base64', '', $foto_keluar);
-        $foto_keluar = base64_decode($foto_keluar);
+        $tanggal_hari_ini = date('Y-m-d');
 
-        //format file upload foto
-        $foto_dir = 'uploads/' . $id . '_' . time() . '.jpg';
-        $nama_foto = $id . '_' . time() . '.jpg';
-        file_put_contents($foto_dir, $foto_keluar);
+        $presensiModel = new PresensiModel();
 
-        $presensi_model = new PresensiModel(); //might
-        $presensi_model->update($id, [
-            'tanggal_keluar' => $tanggal_keluar,
-            'jam_keluar' => $jam_keluar,
-            'foto_keluar' => $nama_foto
-        ]);
+        // Cek apakah pegawai sudah presensi hari ini
+        $presensi = $presensiModel
+            ->where('id_pegawai', $id_pegawai)
+            ->where('tanggal_masuk', $tanggal_hari_ini)
+            ->first();
 
-        session()->setFlashdata('sukses', 'Presensi keluar berhasil!');
+        // --- Handle Foto ---
+        $foto = str_replace('data:image/jpeg;base64,', '', $foto);
+        $foto = base64_decode($foto);
+        $nama_foto = $id_pegawai . '_' . time() . '.jpg';
+        $foto_dir = 'uploads/' . $nama_foto;
+        file_put_contents($foto_dir, $foto);
+
+        if (!$presensi) {
+            // ========== PRESENSI MASUK ==========
+            $presensiModel->insert([
+                'id_pegawai'    => $id_pegawai,
+                'tanggal_masuk' => $tanggal_hari_ini,
+                'jam_masuk'     => date('H:i:s'),
+                'foto_masuk'    => $nama_foto
+            ]);
+            session()->setFlashdata('sukses', 'Presensi Masuk berhasil!');
+        } elseif (empty($presensi['jam_keluar'])) {
+            // ========== PRESENSI KELUAR ==========
+            $presensiModel->update($presensi['id_presensi'], [
+                'tanggal_keluar' => $tanggal_hari_ini,
+                'jam_keluar'     => date('H:i:s'),
+                'foto_keluar'    => $nama_foto
+            ]);
+            session()->setFlashdata('sukses', 'Presensi Keluar berhasil!');
+        } else {
+            // ========== SUDAH PRESENSI MASUK & KELUAR ==========
+            session()->setFlashdata('gagal', 'Anda sudah presensi masuk dan keluar hari ini.');
+        }
 
         return redirect()->to(base_url('pejabat/home'));
     }
