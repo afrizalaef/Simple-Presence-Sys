@@ -6,7 +6,9 @@
 
 <input type="hidden" id="id_pegawai" name="id_pegawai" value="<?= $id_pegawai ?>">
 <input type="hidden" id="tanggal_masuk" name="tanggal_masuk" value="<?= $tanggal_masuk ?>">
+<input type="hidden" id="tanggal_keluar" name="tanggal_keluar" value="<?= $tanggal_keluar ?>">
 <input type="hidden" id="jam_masuk" name="jam_masuk" value="<?= $jam_masuk ?>">
+<input type="hidden" id="jam_keluar" name="jam_keluar" value="<?= $jam_keluar ?>">
 
 <div id="my_camera"></div>
 <div style="display: none" id="my_result"></div>
@@ -29,8 +31,12 @@
     document.getElementById('ambil_info').addEventListener('click',
         function() {
             let id = document.getElementById('id_pegawai').value;
+
             let tanggal_masuk = document.getElementById('tanggal_masuk').value;
             let jam_masuk = document.getElementById('jam_masuk').value;
+
+            let tanggal_keluar = document.getElementById('tanggal_keluar').value;
+            let jam_keluar = document.getElementById('jam_keluar').value;
 
             Webcam.snap(function(data_uri) {
                 var xhttp = new XMLHttpRequest();
@@ -44,9 +50,12 @@
                 xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
                 xhttp.send(
                     'foto_masuk=' + encodeURIComponent(data_uri) +
+                    'foto_keluar=' + encodeURIComponent(data_uri) +
                     '&id_pegawai=' + id +
                     '&tanggal_masuk=' + tanggal_masuk +
-                    '&jam_masuk=' + jam_masuk
+                    '&tanggal_keluar=' + tanggal_keluar +
+                    '&jam_masuk=' + jam_masuk +
+                    '&jam_keluar=' + jam_keluar
                 );
             })
 

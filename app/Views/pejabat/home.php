@@ -28,7 +28,8 @@
         <div class="card h-100">
             <div class="card-header text-center">Presensi Masuk & Keluar</div> <!-- Embed input mesin here?-->
 
-            <?php if ($cek_presensi < 1) : ?>
+            <?php if ($cek_presensi < 1) : // Where does this one below go? 
+            ?>
 
                 <div class="card-body text-center">
                     <div class="fw-bold"><?= date('d F Y') ?></div>
@@ -39,7 +40,7 @@
                         <div>:</div>
                         <div id="detik-masuk"></div>
                     </div>
-                    <form method="POST" action="<?= base_url('pejabat/presensi_masuk'); ?>">
+                    <form method="POST" action="<?= base_url('pejabat/presensi_combine_aksi'); ?>"> <!-- formerly : pejabat/presensi_masuk -->
 
                         <?php
                         if ($info_presensi['zona_waktu'] == 'WIB') {
@@ -58,7 +59,9 @@
                         <input type="hidden" name="longitude_pegawai" id="longitude_pegawai">
 
                         <input type="hidden" name="tanggal_masuk" value="<?= date('Y-m-d') ?>">
+                        <input type="hidden" name="tanggal_keluar" value="<?= date('Y-m-d') ?>">
                         <input type="hidden" name="jam_masuk" value="<?= date('H:i:s') ?>">
+                        <input type="hidden" name="jam_keluar" value="<?= date('H:i:s') ?>">
                         <input type="hidden" name="id_pegawai" value="<?= session()->get('id_pegawai'); ?>">
                         <button class="btn btn-primary mt-3">Input</button>
                     </form>

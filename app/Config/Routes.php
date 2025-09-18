@@ -83,8 +83,8 @@ $routes->post('pegawai/presensi_keluar_aksi/(:segment)', 'Pegawai\Home::presensi
 
 $routes->get('pejabat/home', 'Pejabat\Home::index', ['filter' => 'pejabatFilter']);
 
-$routes->post('pejabat/presensi_masuk', 'Pejabat\Home::presensi_masuk', ['filter' => 'pejabatFilter']);
-$routes->post('pejabat/presensi_masuk_aksi', 'Pejabat\Home::presensi_masuk_aksi', ['filter' => 'pejabatFilter']);
+$routes->post('pejabat/presensi_combine', 'Pejabat\Home::presensi_combine', ['filter' => 'pejabatFilter']);
+$routes->post('pejabat/presensi_combine_aksi', 'Pejabat\Home::presensi_combine_aksi', ['filter' => 'pejabatFilter']);
 
 $routes->get('pejabat/info_presensi/detail/(:segment)', 'Pejabat\InfoPresensi::detail/$1', ['filter' => 'pejabatFilter']);
 
@@ -100,12 +100,5 @@ $routes->post('pejabat/ketidakhadiran/update/(:segment)', 'Pejabat\Ketidakhadira
 $routes->get('pejabat/ketidakhadiran/delete/(:segment)', 'Pejabat\Ketidakhadiran::delete/$1', ['filter' => 'pejabatFilter']);
 $routes->get('pejabat/ketidakhadiran/detail/(:segment)', 'Pejabat\Ketidakhadiran::detail/$1', ['filter' => 'pejabatFilter']);
 
-$routes->post('pejabat/presensi_keluar/(:segment)', 'Pejabat\Home::presensi_keluar/$1', ['filter' => 'pejabatFilter']);
-$routes->post('pejabat/presensi_keluar_aksi/(:segment)', 'Pejabat\Home::presensi_keluar_aksi/$1', ['filter' => 'pejabatFilter']);
-
-// $routes->post('pejabat/___/create', 'Pejabat\___::create', ['filter' => 'pejabatFilter']);
-// $routes->post('pejabat/___/store', 'Pejabat\___::store', ['filter' => 'pejabatFilter']);
-// $routes->post('pejabat/___/edit(:segment)', 'Pejabat\___::edit/$1', ['filter' => 'pejabatFilter']);
-// $routes->post('pejabat/___/update(:segment)', 'Pejabat\___::update/$1', ['filter' => 'pejabatFilter']);
-// $routes->post('pejabat/___/delete(:segment)', 'Pejabat\___::delete/$1', ['filter' => 'pejabatFilter']);
-// $routes->post('pejabat/___/detail(:segment)', 'Pejabat\___::detail/$1', ['filter' => 'pejabatFilter']);
+// $routes->post('pejabat/presensi_keluar/(:segment)', 'Pejabat\Home::presensi_keluar/$1', ['filter' => 'pejabatFilter']);
+// $routes->post('pejabat/presensi_keluar_aksi/(:segment)', 'Pejabat\Home::presensi_keluar_aksi/$1', ['filter' => 'pejabatFilter']);
