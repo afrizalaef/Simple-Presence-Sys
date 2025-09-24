@@ -15,7 +15,7 @@
 <button class="btn btn-primary mt-2" id="ambil_info" type="submit">Submit</button>
 
 <script>
-    //======================WEBCAM stuffs================
+    // ======================WEBCAM stuffs================
     Webcam.set({
         width: 320,
         height: 240,
@@ -30,13 +30,14 @@
 
     document.getElementById('ambil_info').addEventListener('click',
         function() {
+            alert('js jalan');
             let id = document.getElementById('id_pegawai').value;
 
             let tanggal_masuk = document.getElementById('tanggal_masuk').value;
             let jam_masuk = document.getElementById('jam_masuk').value;
 
-            let tanggal_keluar = document.getElementById('tanggal_keluar').value;
-            let jam_keluar = document.getElementById('jam_keluar').value;
+            let tanggal_keluar = document.getElementById('tanggal_masuk').value; //this?
+            let jam_keluar = document.getElementById('jam_masuk').value;
 
             Webcam.snap(function(data_uri) {
                 var xhttp = new XMLHttpRequest();
@@ -46,16 +47,17 @@
                         window.location.href = '<?= base_url('pejabat/home') ?>';
                     }
                 };
-                xhttp.open("POST", "<?= base_url('pejabat/presensi_masuk_aksi') ?>", true);
+                //keluar changed to masuk
+                xhttp.open("POST", "<?= base_url('pejabat/presensi_combine_aksi') ?>", true);
                 xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
                 xhttp.send(
                     'foto_masuk=' + encodeURIComponent(data_uri) +
                     'foto_keluar=' + encodeURIComponent(data_uri) +
                     '&id_pegawai=' + id +
                     '&tanggal_masuk=' + tanggal_masuk +
-                    '&tanggal_keluar=' + tanggal_keluar +
+                    '&tanggal_keluar=' + tanggal_masuk +
                     '&jam_masuk=' + jam_masuk +
-                    '&jam_keluar=' + jam_keluar
+                    '&jam_keluar=' + jam_masuk
                 );
             })
 

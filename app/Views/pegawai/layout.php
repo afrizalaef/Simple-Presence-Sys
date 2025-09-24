@@ -51,7 +51,6 @@
         </div>
         <nav class="sidebar-nav">
             <ul>
-
                 <li class="nav-item mb-2">
                     <a href="<?= base_url('pegawai/home'); ?>">
                         <span class="icon">

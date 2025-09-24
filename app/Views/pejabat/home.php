@@ -63,6 +63,7 @@
                         <input type="hidden" name="jam_masuk" value="<?= date('H:i:s') ?>">
                         <input type="hidden" name="jam_keluar" value="<?= date('H:i:s') ?>">
                         <input type="hidden" name="id_pegawai" value="<?= session()->get('id_pegawai'); ?>">
+
                         <button class="btn btn-primary mt-3">Input</button>
                     </form>
                 </div>
@@ -97,9 +98,9 @@
 
     function waktuKeluar() {
         const waktu = new Date();
-        document.getElementById("jam-keluar").innerHTML = formatWaktu(waktu.getHours());
-        document.getElementById("menit-keluar").innerHTML = formatWaktu(waktu.getMinutes());
-        document.getElementById("detik-keluar").innerHTML = formatWaktu(waktu.getSeconds());
+        document.getElementById("jam-masuk").innerHTML = formatWaktu(waktu.getHours());
+        document.getElementById("menit-masuk").innerHTML = formatWaktu(waktu.getMinutes());
+        document.getElementById("detik-masuk").innerHTML = formatWaktu(waktu.getSeconds());
     }
 
     function formatWaktu(waktu) {

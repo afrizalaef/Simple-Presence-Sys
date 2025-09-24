@@ -198,11 +198,11 @@ class Home extends BaseController
         $request = \Config\Services::request();
         $id_pegawai = $request->getPost('id_pegawai'); // <<
         $tanggal_masuk = $request->getPost('tanggal_masuk');
-        $tanggal_keluar = $request->getPost('tanggal_keluar');
+        $tanggal_keluar = $request->getPost('tanggal_masuk');
         $jam_masuk = $request->getPost('jam_masuk');
-        $jam_keluar = $request->getPost('jam_keluar');
+        $jam_keluar = $request->getPost('jam_masuk');
         $foto_masuk = $request->getPost('foto_masuk');
-        // $foto_keluar = $request->getPost('foto_keluar');
+        $foto_keluar = $request->getPost('foto_masuk');
 
         // --- NEW Check if this employee is allowed on weekend, ---
         // Get Pegawai Data
