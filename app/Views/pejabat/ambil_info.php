@@ -30,14 +30,14 @@
 
     document.getElementById('ambil_info').addEventListener('click',
         function() {
-            alert('js jalan');
+
             let id = document.getElementById('id_pegawai').value;
 
             let tanggal_masuk = document.getElementById('tanggal_masuk').value;
             let jam_masuk = document.getElementById('jam_masuk').value;
 
-            let tanggal_keluar = document.getElementById('tanggal_masuk').value; //this?
-            let jam_keluar = document.getElementById('jam_masuk').value;
+            let tanggal_keluar = document.getElementById('tanggal_keluar').value; //this?
+            let jam_keluar = document.getElementById('jam_keluar').value;
 
             Webcam.snap(function(data_uri) {
                 var xhttp = new XMLHttpRequest();
@@ -52,7 +52,7 @@
                 xhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
                 xhttp.send(
                     'foto_masuk=' + encodeURIComponent(data_uri) +
-                    'foto_keluar=' + encodeURIComponent(data_uri) +
+                    '&foto_keluar=' + encodeURIComponent(data_uri) +
                     '&id_pegawai=' + id +
                     '&tanggal_masuk=' + tanggal_masuk +
                     '&tanggal_keluar=' + tanggal_masuk +

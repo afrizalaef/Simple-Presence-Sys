@@ -40,7 +40,7 @@
                         <div>:</div>
                         <div id="detik-masuk"></div>
                     </div>
-                    <form method="POST" action="<?= base_url('pejabat/presensi_combine_aksi'); ?>"> <!-- formerly : pejabat/presensi_masuk -->
+                    <form method="POST" action="<?= base_url('pejabat/presensi_combine'); ?>"> <!-- formerly : pejabat/presensi_masuk -->
 
                         <?php
                         if ($info_presensi['zona_waktu'] == 'WIB') {

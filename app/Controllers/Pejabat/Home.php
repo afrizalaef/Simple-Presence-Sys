@@ -272,7 +272,7 @@ class Home extends BaseController
             'jam_masuk' => $jam_masuk,
             'jam_keluar' => $jam_keluar,
             'foto_masuk' => $nama_foto,
-            'foto_keluar' => $foto_masuk
+            'foto_keluar' => $nama_foto
         ]);
 
         session()->setFlashdata('sukses', 'Presensi berhasil!');
