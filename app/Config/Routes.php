@@ -76,6 +76,14 @@ $routes->post('pegawai/ketidakhadiran/update/(:segment)', 'Pegawai\Ketidakhadira
 $routes->get('pegawai/ketidakhadiran/delete/(:segment)', 'Pegawai\Ketidakhadiran::delete/$1', ['filter' => 'pegawaiFilter']);
 $routes->get('pegawai/ketidakhadiran/detail/(:segment)', 'Pegawai\Ketidakhadiran::detail/$1', ['filter' => 'pegawaiFilter']);
 
+$routes->get('pegawai/lembur', 'Pegawai\Lembur::index', ['filter' => 'pegawaiFilter']);
+$routes->get('pegawai/lembur/create', 'Pegawai\Lembur::create', ['filter' => 'pegawaiFilter']);
+$routes->post('pegawai/lembur/store', 'Pegawai\Lembur::store', ['filter' => 'pegawaiFilter']);
+$routes->get('pegawai/lembur/edit/(:segment)', 'Pegawai\Lembur::edit/$1', ['filter' => 'pegawaiFilter']);
+$routes->post('pegawai/lembur/update/(:segment)', 'Pegawai\Lembur::update/$1', ['filter' => 'pegawaiFilter']);
+$routes->get('pegawai/lembur/delete/(:segment)', 'Pegawai\Lembur::delete/$1', ['filter' => 'pegawaiFilter']);
+$routes->get('pegawai/lembur/detail/(:segment)', 'Pegawai\Lembur::detail/$1', ['filter' => 'pegawaiFilter']);
+
 $routes->post('pegawai/presensi_keluar/(:segment)', 'Pegawai\Home::presensi_keluar/$1', ['filter' => 'pegawaiFilter']);
 $routes->post('pegawai/presensi_keluar_aksi/(:segment)', 'Pegawai\Home::presensi_keluar_aksi/$1', ['filter' => 'pegawaiFilter']);
 
