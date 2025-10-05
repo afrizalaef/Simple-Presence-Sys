@@ -6,6 +6,7 @@
     <thead>
         <tr>
             <th>No</th>
+            <th>Id pegawai</th>
             <th>Keterangan</th>
             <th>Tanggal</th>
             <th>Deskripsi</th>
@@ -23,6 +24,7 @@
 
                 <tr>
                     <td><?= $no++; ?></td>
+                    <td><?= $abs['id_pegawai']; ?></td>
                     <td><?= $abs['keterangan']; ?></td>
                     <td><?= $abs['tanggal']; ?></td>
                     <td><?= $abs['deskripsi']; ?></td>

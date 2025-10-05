@@ -148,6 +148,9 @@
                         <li>
                             <a href="<?= base_url('admin/rekap_bulanan'); ?>"> Rekap Bulanan </a>
                         </li>
+                        <li>
+                            <a href="<?= base_url('admin/rekap_user'); ?>"> Rekap User </a>
+                        </li>
                     </ul>
                 </li>
 
