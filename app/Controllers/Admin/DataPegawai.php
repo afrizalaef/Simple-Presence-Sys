@@ -35,7 +35,6 @@ class DataPegawai extends BaseController
                 ->findAll()
         ];
 
-
         return view('admin/data_pegawai/data_pegawai', $data);
     }
 

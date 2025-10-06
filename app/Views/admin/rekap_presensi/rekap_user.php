@@ -9,10 +9,40 @@
 <?php endif; ?>
 
 <form class="row g-3">
+    <div class="col-auto">
+        <select name="filter_bulan" class="form-control">
+            <option value="">--Pilih Bulan--</option>
+            <option value="01">Januari</option>
+            <option value="02">Februari</option>
+            <option value="03">Maret</option>
+            <option value="04">April</option>
+            <option value="05">Mei</option>
+            <option value="06">Juni</option>
+            <option value="07">Juli</option>
+            <option value="08">Agustus</option>
+            <option value="09">September</option>
+            <option value="10">Oktober</option>
+            <option value="11">November</option>
+            <option value="12">Desember</option>
+        </select>
+    </div>
 
     <div class="col-auto">
-        <input type="date" class="form-control" name="filter_tanggal">
+        <select name="filter_tahun" class="form-control">
+            <option value="">--Pilih Tahun--</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+        </select>
     </div>
+
+    <div class="col-auto">
+        <select name="filter_user" class="form-control">
+            <option value="">--Pilih User--</option>
+            <!-- add option value per user in database -->
+        </select>
+    </div>
+
     <div class="col-auto">
         <button type="submit" class="btn btn-primary mb-3">Tampilkan</button>
     </div>
@@ -21,13 +51,12 @@
     </div>
 </form>
 
-<!-- SORT BY NAME HERE? -->
-
 <span>Menampilkan Data:
-    <?php if ($tanggal) : ?>
-        <?= date('d F Y', strtotime($tanggal)) ?>
+    <!-- also check date and user should be inputted -->
+    <?php if ($bulan) : ?>
+        <?= date('F Y', strtotime($tahun . '-' . $bulan)) ?>
     <?php else : ?>
-        <?= date('d F Y') ?>
+        <?= date('F Y') ?>
     <?php endif; ?>
 </span>
 
@@ -42,10 +71,10 @@
         <th>Total Keterlambatan</th>
     </tr>
 
-    <?php if ($rekap_harian) : ?>
+    <?php if ($rekap_bulanan) : ?>
 
         <?php $no = 1;
-        foreach ($rekap_harian as $rekap) : ?>
+        foreach ($rekap_bulanan as $rekap) : ?>
             <?php
 
             //work hour count
