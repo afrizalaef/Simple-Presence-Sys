@@ -40,6 +40,11 @@
         <select name="filter_user" class="form-control">
             <option value="">--Pilih User--</option>
             <!-- add option value per user in database -->
+                <?php foreach ($users as $user): ?>
+                    <option value="<?= $user['id_pegawai']; ?>">
+                        <?= $user['nama']; ?>
+                    </option>
+                <?php endforeach ?>
         </select>
     </div>
 
