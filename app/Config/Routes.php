@@ -53,6 +53,7 @@ $routes->get('admin/data_pegawai/detail/(:segment)', 'Admin\DataPegawai::detail/
 
 $routes->get('admin/rekap_harian', 'Admin\RekapPresensi::rekap_harian', ['filter' => 'adminFilter']);
 $routes->get('admin/rekap_bulanan', 'Admin\RekapPresensi::rekap_bulanan', ['filter' => 'adminFilter']);
+$routes->get('admin/rekap_user', 'Admin\RekapPresensi::rekap_user', ['filter' => 'adminFilter']);
 
 $routes->get('admin/ketidakhadiran', 'Admin\Ketidakhadiran::index', ['filter' => 'adminFilter']);
 $routes->get('admin/approval_ketidakhadiran/(:segment)', 'Admin\Ketidakhadiran::approval/$1', ['filter' => 'adminFilter']);

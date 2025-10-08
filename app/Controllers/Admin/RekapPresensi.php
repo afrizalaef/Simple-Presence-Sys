@@ -224,18 +224,26 @@ class RekapPresensi extends BaseController
     public function rekap_user()
     {
         $presensi_model = new PresensiModel();
+
         $filter_bulan = $this->request->getVar('filter_bulan');
         $filter_tahun = $this->request->getVar('filter_tahun');
+        $id_pegawai = $this->request->getVar('id_pegawai');
 
-        if (isset($_GET['export']) && empty($filter_bulan && $filter_tahun)) {
-            session()->setFlashdata('error', 'Silakan pilih bulan dan tahun terlebih dahulu sebelum mengekspor data.');
+        if (isset($_GET['export']) && empty($filter_bulan) && empty($filter_tahun) && empty($id_pegawai)) {
+            session()->setFlashdata('error', 'Silakan isi bulan, tahun dan user terlebih dahulu sebelum mengekspor data.');
             return redirect()->to(previous_url());
         }
 
         if ($filter_bulan) {
 
             if (isset($_GET['export'])) {
-                //add user name
+
+                if (!empty($id_pegawai)) {
+                    $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun, $id_pegawai);
+                } else {
+                    $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun);
+                }
+
                 $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun);
                 $spreadsheet = new Spreadsheet();
                 $activeWorksheet = $spreadsheet->getActiveSheet();
@@ -333,15 +341,25 @@ class RekapPresensi extends BaseController
                 $writer = new Xlsx($spreadsheet);
                 $writer->save('php://output');
             } else {
-                $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun);
+                if (!empty($id_pegawai)) {
+                    $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun, $id_pegawai);
+                } else {
+                    $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun);
+                }
             }
         } else {
-            $rekap_user = $presensi_model->rekap_user();
+            if (!empty($id_pegawai)) {
+                $rekap_user = $presensi_model->rekap_user($id_pegawai);
+            } else {
+                $rekap_user = $presensi_model->rekap_user();
+            }
         }
+
         $data = [
             'title' => 'Rekap User',
             'bulan' => $filter_bulan,
             'tahun' => $filter_tahun,
+            'id_pegawai' => $id_pegawai,
             'rekap_user' => $rekap_user
         ];
 

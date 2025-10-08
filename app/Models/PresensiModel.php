@@ -56,6 +56,42 @@ class PresensiModel extends Model
         return ($builder->get()->getResultArray());
     }
 
+    public function rekap_user($id_pegawai = null)
+    {
+        $builder = $this->db->table('presensi')
+            ->select('pegawai.nama', 'tanggal_masuk', 'jam_masuk', 'tanggal_keluar', 'jam_keluar', 'jam_keluar_kantor')
+            ->join('pegawai', 'pegawai.id_pegawai = presensi.id_pegawai');
+
+        if (!empty($id_pegawai)) {
+            $builder->where('presensi.id_pegawai', $id_pegawai);
+        }
+
+
+        // $db      = \Config\Database::connect();
+        // $builder = $db->table('presensi');
+        // $builder->select('presensi.*, pegawai.nama, info_presensi.jam_masuk as jam_masuk_kantor');
+        // $builder->join('pegawai', 'pegawai.id = presensi.id_pegawai');
+        // $builder->join('info_presensi', 'info_presensi.id = pegawai.info_presensi');
+        // $builder->where('MONTH(tanggal_masuk)', date('m'));
+        // $builder->where('YEAR(tanggal_masuk)', date('Y'));
+        return ($builder->get()->getResultArray());
+    }
+
+    public function rekap_user_filter($bulan, $tahun, $id_pegawai = null)   //newly added
+    {
+        $builder = $this->db->table('presensi')
+            ->select('pegawai.nama', 'tanggal_masuk, jam_masuk, tanggal_keluar, jam_keluar, jam_masuk_kantor')
+            ->join('pegawai', 'pegawai.id_pegawai = presensi.id_pegawai')
+            ->where('MONTH(tanggal_masuk)', $bulan)
+            ->where('YEAR(tanggal_masuk)', $tahun);
+
+        if (!empty($id_pegawai)) {
+            $builder->where('presensi.id_pegawai', $id_pegawai);
+        }
+
+        return $builder->get()->getResultArray();
+    }
+
     public function rekap_bulanan_filter($filter_bulan, $filter_tahun)
     {
         $db      = \Config\Database::connect();
