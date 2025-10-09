@@ -40,8 +40,8 @@
         <select name="filter_user" class="form-control">
             <option value="">--Pilih User--</option>
             <!-- add option value per user in database -->
-            <?php foreach ($users as $user): ?> <!-- Find the correct used one-->
-                <option value="<?= $user['id_pegawai']; ?>">
+            <?php foreach ($user as $user): ?> <!-- Find the correct used one-->
+                <option value="<?= $user['nama']; ?>">
                     <?= $user['nama']; ?>
                 </option>
             <?php endforeach ?>
@@ -76,10 +76,10 @@
         <th>Total Keterlambatan</th>
     </tr>
 
-    <?php if ($rekap_bulanan) : ?>
+    <?php if ($rekap_user) : ?>
 
         <?php $no = 1;
-        foreach ($rekap_bulanan as $rekap) : ?>
+        foreach ($rekap_user as $rekap) : ?>
             <?php
 
             //work hour count
