@@ -40,9 +40,9 @@
         <select name="filter_user" class="form-control">
             <option value="">--Pilih User--</option>
             <!-- add option value per user in database -->
-            <?php foreach ($user as $user): ?> <!-- Find the correct used one-->
-                <option value="<?= $user['nama']; ?>">
-                    <?= $user['nama']; ?>
+            <?php foreach ($user as $u): ?> <!-- Find the correct used one-->
+                <option value="<?= $u['nama']; ?>">
+                    <?= esc($u['nama']); ?> <!-- ? -->
                 </option>
             <?php endforeach ?>
         </select>
@@ -79,7 +79,9 @@
     <?php if ($rekap_user) : ?>
 
         <?php $no = 1;
-        foreach ($rekap_user as $rekap) : ?>
+        foreach ($rekap_user as $rekap) :
+            // if ($filter_user && $rekap['nama'] != $filter_user) continue //new
+        ?>
             <?php
 
             //work hour count

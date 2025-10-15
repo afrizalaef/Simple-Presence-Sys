@@ -231,12 +231,13 @@ class RekapPresensi extends BaseController
         $filter_tahun = $this->request->getVar('filter_tahun');
         $filter_user = $this->request->getVar('filter_user');
 
+        //validate
         if (isset($_GET['export']) && empty($filter_bulan) && empty($filter_tahun) && empty($filter_user)) {
             session()->setFlashdata('error', 'Silakan pilih bulan, tahun dan user terlebih dahulu sebelum mengekspor data.');
             return redirect()->to(previous_url());
         }
 
-        if ($filter_bulan) {
+        if ($filter_user) {
 
             if (isset($_GET['export'])) {
                 $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun, $filter_user);
