@@ -39,7 +39,7 @@
             <tr>
                 <td>Lokasi Presensi</td>
                 <td>:</td>
-                <td><?= $pegawai['info_presensi']; ?></td>
+                <td><?= $pegawai['lokasi_presensi']; ?></td>
             </tr>
             <tr>
                 <td>Status</td>

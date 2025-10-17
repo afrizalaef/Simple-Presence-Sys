@@ -67,8 +67,9 @@ class PegawaiModel extends Model
     {
         $db = \Config\Database::connect();
         $builder = $db->table('pegawai');
-        $builder->select('pegawai.*, users.username, users.password, users.status, users.role');
+        $builder->select('pegawai.*, users.username, users.password, users.status, users.role, jabatan.jabatan AS nama_jabatan');
         $builder->join('users', 'users.id_pegawai = pegawai.id');
+        $builder->join('jabatan', 'jabatan.id = pegawai.jabatan', 'left');
         $builder->where('pegawai.id', $id);
         return $builder->get()->getRowArray();
     }

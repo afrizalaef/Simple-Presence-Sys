@@ -33,7 +33,7 @@
                 <select name="jabatan" class="form-control <?= ($validation->hasError('jabatan')) ? 'is-invalid' : '' ?>">
                     <?php foreach ($jabatan as $jab) : ?>
                         <option value="<?= $jab['id']; ?>"
-                            <?= ($pegawai['jabatan'] == $jab['id'] ? 'selected' : '') ?>>
+                            <?= ($pegawai['jabatan'] == $jab['id']) ? 'selected' : '' ?>>
                             <?= $jab['jabatan']; ?>
                         </option>
                     <?php endforeach ?>
@@ -86,13 +86,12 @@
                 <div class="invalid-feedback"><?= $validation->getError('cpassword') ?></div>
             </div>
 
-            <div class="input-style-1"> <!-- Make the value just like that, not select2 my arse -->
+            <div class="input-style-1"> <!-- Make the value current value-->
                 <label>Role</label>
                 <select name="role" class="form-control <?= ($validation->hasError('role')) ? 'is-invalid' : '' ?>">
-                    <option value="">-- Pilih Role --</option>
                     <?php foreach ($role as $rol) : ?>
                         <option value="<?= $rol['id']; ?>"
-                            <?= ($pegawai['role_id'] == $rol['id']) ? 'selected' : ''; ?>>
+                            <?= ($pegawai['role_id_role'] == $rol['id']) ? 'selected' : ''; ?>>
                             <?= $rol['role']; ?>
                         </option>
                     <?php endforeach ?>

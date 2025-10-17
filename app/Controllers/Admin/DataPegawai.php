@@ -263,7 +263,7 @@ class DataPegawai extends BaseController
 
         //Join table
         $pegawai = $pegawaiModel
-            ->select('pegawai.*, users.username, users.password, users.status, users.role AS user_role, info_presensi.nama_lokasi AS lokasi_presensi, role.role, jabatan.jabatan')
+            ->select('pegawai.*, users.username, users.password, users.status, users.role AS user_role, info_presensi.nama_lokasi AS lokasi_presensi, role.id AS role_id_role, role.role, jabatan.id AS nama_jabatan, jabatan.jabatan')
             ->join('users', 'users.id_pegawai = pegawai.id', 'left')
             ->join('info_presensi', 'info_presensi.id = pegawai.info_presensi', 'left')
             ->join('jabatan', 'jabatan.id = pegawai.jabatan', 'left')
@@ -284,7 +284,7 @@ class DataPegawai extends BaseController
         return view('admin/data_pegawai/edit', $data);
     }
 
-    public function update($id) //FOTO REQUIRED
+    public function update($id) //FOTO REQUIRED disabled
     {
         $rules = [
             'nama' => [
