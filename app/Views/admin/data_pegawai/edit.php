@@ -33,7 +33,7 @@
                 <select name="jabatan" class="form-control <?= ($validation->hasError('jabatan')) ? 'is-invalid' : '' ?>">
                     <?php foreach ($jabatan as $jab) : ?>
                         <option value="<?= $jab['id']; ?>"
-                            <?= ($pegawai['jabatan'] == $jab(['id']) ? 'selected' : '') ?>>
+                            <?= ($pegawai['jabatan'] == $jab['id'] ? 'selected' : '') ?>>
                             <?= $jab['jabatan']; ?>
                         </option>
                     <?php endforeach ?>
