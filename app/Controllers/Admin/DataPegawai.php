@@ -420,6 +420,8 @@ class DataPegawai extends BaseController
             'jabatan' => $this->request->getPost('jabatan'),
             'info_presensi' => $this->request->getPost('info_presensi'),
             'foto' => $nama_foto,
+
+            //maybe add status + role?
             // 'nip' => $nip_baru
         ]);
 
