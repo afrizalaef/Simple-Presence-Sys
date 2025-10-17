@@ -372,16 +372,16 @@ class DataPegawai extends BaseController
         $roleId = $this->request->getPost('role');
         $role_data = $roleModel->find($roleId);
 
-        if (!$role_data) {     //added
+        if (!$role_data) {
             session()->setFlashdata('error', 'Role tidak ditemukan');
             return redirect()->back()->withInput();
         }
 
-        $role_name = $role_data['role'];            //error array empty - broke probably bcz used on UUID customization?
+        $role_name = $role_data['role'];
 
         //Optional : Only generate new NIP if the role is changed and different prefix is needed
         $pegawai = $pegawaiModel->find($id);
-        if (!$pegawai) {      //added
+        if (!$pegawai) {
             session()->setFlashdata('error', 'Data pegawai tidak ditemukan');
             return redirect()->back()->withInput();
         }
@@ -444,7 +444,7 @@ class DataPegawai extends BaseController
         return redirect()->to(base_url('admin/data_pegawai'));
     }
 
-    public function delete($id) //Delete foreign / referece first then the later
+    public function delete($id)
     {
         $pegawaiModel = new PegawaiModel();
         $userModel = new UserModel();
