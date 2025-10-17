@@ -20,11 +20,14 @@ class Home extends BaseController
         $id_pegawai = session()->get('id_pegawai');
         $pegawai = $pegawai_model->where('id', $id_pegawai)->first();
 
+
+
         // dd($id_pegawai);
         // $substitute = $info_presensi->where('id', $pegawai['info_presensi'])->first();
 
         $data = [
             'title' => 'Homepage',
+            'pegawai' => $pegawai,
             'info_presensi' => $info_presensi->where('id', $pegawai['info_presensi'])->first(), //error here man where tf
             'cek_presensi' => $presensi_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->countAllResults(),
             'cek_presensi_keluar' => $presensi_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->where('tanggal_keluar >', '2000-01-01')->countAllResults(),

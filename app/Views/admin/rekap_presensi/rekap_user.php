@@ -41,7 +41,7 @@
             <option value="">--Pilih User--</option>
             <!-- add option value per user in database -->
             <?php foreach ($user as $u): ?> <!-- Find the correct used one-->
-                <option value="<?= $u['nama']; ?>">
+                <option value="<?= esc($u['nama']); ?>" <?= ($selected_user && $selected_user['nama'] == $u['nama']) ? 'selected' : '' ?>>
                     <?= esc($u['nama']); ?> <!-- ? -->
                 </option>
             <?php endforeach ?>

@@ -196,60 +196,62 @@ class DataPegawai extends BaseController
                 'validation' => \Config\Services::validation()
             ];
             echo view('admin/data_pegawai/create', $data);
-        } else {
-
-            //Ambil Role 
-            $roleModel = new RoleModel();
-            $roleId = $this->request->getPost('role');
-            $role_data = $roleModel->find($roleId);
-
-            // dd($roleId, $role_data);
-
-            $role_name = $role_data['role'];        //null empty array error, role data empty
-
-            // $role_name = $role_data ? $role_data['role'] : 'Pegawai'; // Default = Pegawai, if not found -- OLD
-
-            $nip_baru = $this->generateNIP($role_name);
-
-            $foto = $this->request->getFile('foto');
-            if ($foto->getError() == 4) {
-                $nama_foto = '';
-            } else {
-                //Name Thy Photos - Based UUID
-                $nama_foto = $foto->getRandomName();
-                $foto->move('profile', $nama_foto);
-            }
-            //saving dir
-
-            $pegawaiModel = new PegawaiModel();
-            $pegawaiModel->insert([
-                'nip' => $nip_baru,
-                'nama' => $this->request->getPost('nama'),
-                'jenis_kelamin' => $this->request->getPost('jenis_kelamin'),
-                'alamat' => $this->request->getPost('alamat'),
-                'no_hp' => $this->request->getPost('no_hp'),
-                'jabatan' => $this->request->getPost('jabatan'),
-                'info_presensi' => $this->request->getPost('info_presensi'),
-                'foto' => $nama_foto,
-                'weekend_allowed' => $this->request->getPost('weekend_allowed') ? 1 : 0,
-            ]);
-
-            $id_pegawai = $pegawaiModel->insertID(); // formerly nip
-
-            $userModel = new userModel();
-            $userModel->insert([
-                'id_pegawai' => $id_pegawai,
-                'username' => $this->request->getPost('username'),
-                'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
-                'status' => 'Aktif',
-                'role' => $roleId       //$this->request->getPost('role'),
-                // 'weekend_allowed' => $this->request->getPost('weekend_allowed') ? 1 : 0 //PENDING
-            ]);
-
-            session()->setFlashdata('sukses', 'Data Pegawai berhasil ditambahkan');
-
-            return redirect()->to(base_url('admin/data_pegawai'));
+            return;
         }
+
+        //Ambil Role 
+        $roleModel = new RoleModel();
+        $roleId = $this->request->getPost('role');
+        $role_data = $roleModel->find($roleId);
+        $role_name = $role_data['role'];
+        $nip_baru = $this->generateNIP($role_name);
+
+        $pegawaiModel = new PegawaiModel();
+        $pegawaiModel->insert([
+            'nip' => $nip_baru,
+            'nama' => $this->request->getPost('nama'),
+            'jenis_kelamin' => $this->request->getPost('jenis_kelamin'),
+            'alamat' => $this->request->getPost('alamat'),
+            'no_hp' => $this->request->getPost('no_hp'),
+            'jabatan' => $this->request->getPost('jabatan'),
+            'info_presensi' => $this->request->getPost('info_presensi'),
+            'foto' => '',
+            'weekend_allowed' => $this->request->getPost('weekend_allowed') ? 1 : 0,
+        ]);
+
+        $id_pegawai = $pegawaiModel->insertID(); // formerly nip
+
+        $foto = $this->request->getFile('foto');
+
+        if ($foto && $foto->isValid() && !$foto->hasMoved()) {
+            //take file extension
+            $ext = $foto->getClientExtension();
+
+            //nip+id as name
+            $nama_foto = $nip_baru . '_' . $id_pegawai . '.' . $ext;
+
+            //file dir
+            $foto->move('profile', $nama_foto);
+
+            //refresh db with new photo name
+            $pegawaiModel->update($id_pegawai, ['foto' => $nama_foto]);
+        }
+
+        //save user
+
+        $userModel = new userModel();
+        $userModel->insert([
+            'id_pegawai' => $id_pegawai,
+            'username' => $this->request->getPost('username'),
+            'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
+            'status' => 'Aktif',
+            'role' => $roleId       //$this->request->getPost('role'),
+            // 'weekend_allowed' => $this->request->getPost('weekend_allowed') ? 1 : 0 //PENDING
+        ]);
+
+        session()->setFlashdata('sukses', 'Data Pegawai berhasil ditambahkan');
+
+        return redirect()->to(base_url('admin/data_pegawai'));
     }
 
     public function edit($id) //Edit Weekend
@@ -361,82 +363,85 @@ class DataPegawai extends BaseController
             ];
 
             return view('admin/data_pegawai/edit', $data);
-        } else {
-
-            $roleModel = new RoleModel();
-            $userModel = new UserModel();
-            $pegawaiModel = new PegawaiModel();
-
-            $roleId = $this->request->getPost('role');
-
-            $role_data = $roleModel->find($roleId);
-
-            // dd($roleId);
-
-            if (!$role_data) {     //added
-                session()->setFlashdata('error', 'Role tidak ditemukan');
-                return redirect()->back()->withInput();
-            }
-
-            $role_name = $role_data['role'];            //error array empty - broke probably bcz used on UUID customization?
-
-            //Optional : Only generate new NIP if the role is changed and different prefix is needed
-            $pegawai = $pegawaiModel->find($id);
-            if (!$pegawai) {      //added
-                session()->setFlashdata('error', 'Data pegawai tidak ditemukan');
-                return redirect()->back()->withInput();
-            }
-
-            $existingNip = $pegawai['nip'];
-            $expectedPrefix = substr($this->generateNIP($role_name), 0, 3);
-
-            if (strpos($existingNip, $expectedPrefix) !== 0) {
-                $nip_baru = $this->generateNIP($role_name);
-            } else {
-                $nip_baru = $existingNip;
-            }
-
-            //Foto Stuff
-            $foto = $this->request->getFile('foto');
-            if ($foto && $foto->isValid() && !$foto->hasMoved()) {
-                $nama_foto = $foto->getRandomName(); // Can be improved by combining UUID and Names + Role or else
-                $foto->move('profile', $nama_foto);
-            } else {
-                $nama_foto = $this->request->getPost('foto_lama');
-            }
-
-            $pegawaiModel->update($id, [
-                'nip' => $nip_baru,
-                'nama' => $this->request->getPost('nama'),
-                'jenis_kelamin' => $this->request->getPost('jenis_kelamin'),
-                'alamat' => $this->request->getPost('alamat'),
-                'no_hp' => $this->request->getPost('no_hp'),
-                'jabatan' => $this->request->getPost('jabatan'),
-                'info_presensi' => $this->request->getPost('info_presensi'),
-                'foto' => $nama_foto,
-                // 'nip' => $nip_baru
-            ]);
-
-            if ($this->request->getPost('password') == '') {
-                $password = $this->request->getPost('password_old');
-            } else {
-                $password = password_hash($this->request->getPost('password'), PASSWORD_DEFAULT);
-            }
-
-            $userModel
-                ->where('id_pegawai', $id) //id_pegawai formerly nip
-                ->set([
-                    'username' => $this->request->getPost('username'),
-                    'password' => $password,
-                    'status' => $this->request->getPost('status'),
-                    'role' => $this->request->getPost('role'),
-                ])
-                ->update();
-
-            session()->setFlashdata('sukses', 'Data Pegawai berhasil diubah');
-
-            return redirect()->to(base_url('admin/data_pegawai'));
         }
+
+        $roleModel = new RoleModel();
+        $userModel = new UserModel();
+        $pegawaiModel = new PegawaiModel();
+
+        $roleId = $this->request->getPost('role');
+        $role_data = $roleModel->find($roleId);
+
+        if (!$role_data) {     //added
+            session()->setFlashdata('error', 'Role tidak ditemukan');
+            return redirect()->back()->withInput();
+        }
+
+        $role_name = $role_data['role'];            //error array empty - broke probably bcz used on UUID customization?
+
+        //Optional : Only generate new NIP if the role is changed and different prefix is needed
+        $pegawai = $pegawaiModel->find($id);
+        if (!$pegawai) {      //added
+            session()->setFlashdata('error', 'Data pegawai tidak ditemukan');
+            return redirect()->back()->withInput();
+        }
+
+        $existingNip = $pegawai['nip'];
+        $expectedPrefix = substr($this->generateNIP($role_name), 0, 3);
+        $nip_baru = (strpos($existingNip, $expectedPrefix) !== 0)
+            ? $this->generateNIP($role_name)
+            : $existingNip;
+
+        //Foto Stuff
+        $foto = $this->request->getFile('foto');
+        $nama_foto = $pegawai['foto'];
+
+        if ($foto && $foto->isValid() && !$foto->hasMoved()) {
+
+            $ext = $foto->getClientExtension();
+            $nama_foto_baru = $nip_baru . '_' . $id . '.' . $ext;
+
+            //delete old photo data
+            if (!empty($pegawai['foto']) && file_exists('profile/' . $pegawai['foto']) && $pegawai['foto'] !== $nama_foto_baru) {
+                unlink('profile/' . $pegawai['foto']);
+            }
+
+            $foto->move('profile', $nama_foto_baru, true);
+
+            $nama_foto = $nama_foto_baru;
+        }
+
+        $pegawaiModel->update($id, [
+            'nip' => $nip_baru,
+            'nama' => $this->request->getPost('nama'),
+            'jenis_kelamin' => $this->request->getPost('jenis_kelamin'),
+            'alamat' => $this->request->getPost('alamat'),
+            'no_hp' => $this->request->getPost('no_hp'),
+            'jabatan' => $this->request->getPost('jabatan'),
+            'info_presensi' => $this->request->getPost('info_presensi'),
+            'foto' => $nama_foto,
+            // 'nip' => $nip_baru
+        ]);
+
+        if ($this->request->getPost('password') == '') {
+            $password = $this->request->getPost('password_old');
+        } else {
+            $password = password_hash($this->request->getPost('password'), PASSWORD_DEFAULT);
+        }
+
+        $userModel
+            ->where('id_pegawai', $id) //id_pegawai formerly nip
+            ->set([
+                'username' => $this->request->getPost('username'),
+                'password' => $password,
+                'status' => $this->request->getPost('status'),
+                'role' => $this->request->getPost('role'),
+            ])
+            ->update();
+
+        session()->setFlashdata('sukses', 'Data Pegawai berhasil diubah');
+
+        return redirect()->to(base_url('admin/data_pegawai'));
     }
 
     public function delete($id) //Delete foreign / referece first then the later

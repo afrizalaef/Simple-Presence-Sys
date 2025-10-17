@@ -17,8 +17,19 @@ class Home extends BaseController
         $presensi_model = new PresensiModel();
         $ketidakhadiran = new KetidakhadiranModel();
 
+        // ✅ Get current admin's pegawai info from session
+        $id_pegawai = session()->get('id_pegawai');
+        $pegawai = $pegawai_model->where('id', $id_pegawai)->first();
+
+        // ✅ Safeguard: redirect if no pegawai found
+        if (!$pegawai) {
+            session()->setFlashdata('error', 'Data pegawai tidak ditemukan.');
+            return redirect()->to(base_url('login'));
+        }
+
         $data = [
             'title' => 'Homepage',
+            'pegawai' => $pegawai,
             'total_pegawai' => $pegawai_model->countAllResults(),
             'total_hadir' => $presensi_model->where('tanggal_masuk', date('Y-m-d'))->countAllResults(),
             'ketidakhadiran' => $ketidakhadiran->where('tanggal', date('Y-m-d'))->countAllResults(),
