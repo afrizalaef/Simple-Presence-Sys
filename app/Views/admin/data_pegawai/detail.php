@@ -42,14 +42,14 @@
                 <td><?= $pegawai['lokasi_presensi']; ?></td>
             </tr>
             <tr>
+                <td>Role</td>
+                <td>:</td>
+                <td><?= $pegawai['nama_role']; ?></td>
+            </tr>
+            <tr>
                 <td>Status</td>
                 <td>:</td>
                 <td><?= $pegawai['status']; ?></td>
-            </tr>
-            <tr>
-                <td>Role</td>
-                <td>:</td>
-                <td><?= $pegawai['role']; ?></td>
             </tr>
             <tr>
                 <td>Kerja Di Weekend? (Sabtu/Minggu)</td>

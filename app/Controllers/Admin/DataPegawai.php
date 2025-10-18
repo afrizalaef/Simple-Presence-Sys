@@ -46,10 +46,10 @@ class DataPegawai extends BaseController
         $roleModel = new RoleModel();
 
         $pegawai = $pegawaiModel
-            ->select('pegawai.*, users.status, info_presensi.nama_lokasi AS lokasi_presensi, role.role, jabatan.jabatan')
+            ->select('pegawai.*, users.status, info_presensi.nama_lokasi AS lokasi_presensi, role.role AS nama_role, jabatan.jabatan')
             ->join('users', 'users.id_pegawai = pegawai.id', 'left')
             ->join('info_presensi', 'info_presensi.id = pegawai.info_presensi', 'left')
-            ->join('role', 'role.id = pegawai.role_id', 'left')
+            ->join('role', 'role.id = users.role', 'left')
             ->join('jabatan', 'jabatan.id = pegawai.jabatan', 'left')
             ->where('pegawai.id', $id)
             ->first();
@@ -58,12 +58,13 @@ class DataPegawai extends BaseController
             'title' => 'Detail Pegawai',
             'pegawai' => $pegawai,
 
-            'info_presensi' => $info_presensi->findAll(),
-            'jabatan' => $jabatan_model->orderBy('jabatan', 'ASC')->findAll(),
-            'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
-
+            // 'info_presensi' => $info_presensi->findAll(),
+            // 'jabatan' => $jabatan_model->orderBy('jabatan', 'ASC')->findAll(),
+            // 'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
+            // 'status' => 
             // 'pegawai' => $pegawaiModel->detailPegawai($id), OLD pegawai
         ];
+        // dd($pegawai);
         return view('admin/data_pegawai/detail', $data);
     }
 
@@ -422,6 +423,7 @@ class DataPegawai extends BaseController
             'foto' => $nama_foto,
 
             //maybe add status + role?
+
             // 'nip' => $nip_baru
         ]);
 
