@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="shortcut icon" href="assets/images/favicon.svg" type="image/x-icon" />
-  <title>Sign In</title>
+  <title>SimakUNUP - Login</title>
 
   <!-- ========== All CSS files linkup ========= -->
   <link rel="stylesheet" href="<?= base_url('assets/css/bootstrap.min.css') ?> " />
@@ -29,9 +29,9 @@
           <div class="auth-cover-wrapper bg-primary-100">
             <div class="auth-cover">
               <div class="title text-center">
-                <h1 class="text-primary mb-10">Welcome Back</h1>
+                <h1 class="text-primary mb-10">Selamat Datang di SIMAK UNU Purwokerto</h1>
                 <p class="text-medium">
-                  Sign in to your Existing account to continue
+                  Login dengan akun anda untuk melanjutkan
                 </p>
               </div>
               <div class="cover-image">
@@ -47,7 +47,7 @@
         <div class="col-lg-6">
           <div class="signin-wrapper">
             <div class="form-wrapper">
-              <h6 class="mb-15">Sign In Form</h6>
+              <h6 class="mb-15">Form Login</h6>
 
               <p class="text-sm mb-25">
               </p>
@@ -83,7 +83,7 @@
                   <div class="col-12">
                     <div class="button-group d-flex justify-content-center flex-wrap">
                       <button type="submit" class="main-btn primary-btn btn-hover w-100 text-center">
-                        Sign In
+                        Login
                       </button>
                     </div>
                   </div>

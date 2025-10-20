@@ -105,6 +105,11 @@
                 <div class="invalid-feedback"><?= $validation->getError('alamat') ?></div>
             </div>
 
+            <div class="input-style-1"> <!-- Status new-->
+                <label>Status</label>
+                <input type="hidden" name="status" cols="30" rows="5" value=<?= $pegawai['status']; ?>></input>
+            </div>
+
             <div class="input-style-1">
                 <label>Kerja Di Weekend? (Sabtu/Minggu)</label>
                 <input type="checkbox" name="weekend_allowed" cols="30" rows="5" value=<?= $pegawai['weekend_allowed']; ?>></input>
