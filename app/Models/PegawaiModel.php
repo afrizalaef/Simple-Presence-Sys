@@ -57,11 +57,22 @@ class PegawaiModel extends Model
     {
         $db = \Config\Database::connect();
         $builder = $db->table('pegawai');
-        $builder->select('pegawai.*, users.username, users.status, users.role');
+        $builder->select('pegawai.*, users.username, users.status, users.role, jabatan.jabatan');
         $builder->join('users', 'users.id_pegawai = pegawai.id');
+        $builder->join('jabatan', 'jabatan.id = pegawai.jabatan', 'left');
         $builder->where('pegawai.id', $id);
         return $builder->get()->getRowArray();
     }
+
+    // public function detailPegawai($id) //OLD Important Join!!
+    // {
+    //     $db = \Config\Database::connect();
+    //     $builder = $db->table('pegawai');
+    //     $builder->select('pegawai.*, users.username, users.status, users.role');
+    //     $builder->join('users', 'users.id_pegawai = pegawai.id');
+    //     $builder->where('pegawai.id', $id);
+    //     return $builder->get()->getRowArray();
+    // }
 
     public function editPegawai($id) //Important Join!!
     {
