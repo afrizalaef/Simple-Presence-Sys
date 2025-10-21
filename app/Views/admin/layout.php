@@ -62,7 +62,7 @@
                                 <path d="M10 12h4v4h-4z" />
                             </svg>
                         </span>
-                        <span class="text">Dashboard</span>
+                        <span class="text">Home</span>
                     </a>
                 </li>
 
