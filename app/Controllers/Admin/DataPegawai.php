@@ -30,8 +30,9 @@ class DataPegawai extends BaseController
         $data = [
             'title' => 'Data Pegawai',
             'pegawai' => $pegawaiModel
-                ->select('pegawai.*, info_presensi.nama_lokasi AS lokasi_presensi')
+                ->select('pegawai.*, info_presensi.nama_lokasi AS lokasi_presensi, jabatan.jabatan AS HomeJabatan')
                 ->join('info_presensi', 'info_presensi.id = pegawai.info_presensi', 'left')
+                ->join('jabatan', 'pegawai.jabatan = jabatan.id', 'left')
                 ->findAll()
         ];
 
@@ -80,6 +81,7 @@ class DataPegawai extends BaseController
             'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
             'validation' => \Config\Services::validation()
         ];
+        // dd($data);
         return view('admin/data_pegawai/create', $data);
     }
 
@@ -109,6 +111,7 @@ class DataPegawai extends BaseController
 
     public function store() //is_unique optional?
     {
+        // dd($this->request->getPost('jabatan'));
         $rules = [
             'nama' => [
                 'rules' => 'required|is_unique[pegawai.nama]', //formerly [jabatan.jabatan]
@@ -282,6 +285,8 @@ class DataPegawai extends BaseController
             'validation' => \Config\Services::validation()
         ];
 
+        // dd($data);
+
         return view('admin/data_pegawai/edit', $data);
     }
 
@@ -331,12 +336,12 @@ class DataPegawai extends BaseController
                     'required' => "Username Wajib Diisi"
                 ],
             ],
-            'role' => [
-                'rules' => 'required|integer',
-                'errors' => [
-                    'required' => "Role Wajib Diisi"
-                ],
-            ],
+            // 'role' => [
+            //     'rules' => 'required|integer',
+            //     'errors' => [
+            //         'required' => "Role Wajib Diisi"
+            //     ],
+            // ],
             'alamat' => [
                 'rules' => 'required',
                 'errors' => [
@@ -373,12 +378,12 @@ class DataPegawai extends BaseController
         $roleId = $this->request->getPost('role');
         $role_data = $roleModel->find($roleId);
 
-        if (!$role_data) {
-            session()->setFlashdata('error', 'Role tidak ditemukan');
-            return redirect()->back()->withInput();
-        }
+        // if (!$role_data) {
+        //     session()->setFlashdata('error', 'Role tidak ditemukan');
+        //     return redirect()->back()->withInput();
+        // }
 
-        $role_name = $role_data['role'];
+        // $role_name = $role_data['role'];
 
         //Optional : Only generate new NIP if the role is changed and different prefix is needed
         $pegawai = $pegawaiModel->find($id);
@@ -387,33 +392,33 @@ class DataPegawai extends BaseController
             return redirect()->back()->withInput();
         }
 
-        $existingNip = $pegawai['nip'];
-        $expectedPrefix = substr($this->generateNIP($role_name), 0, 3);
-        $nip_baru = (strpos($existingNip, $expectedPrefix) !== 0)
-            ? $this->generateNIP($role_name)
-            : $existingNip;
+        // $existingNip = $pegawai['nip'];
+        // $expectedPrefix = substr($this->generateNIP($role_name), 0, 3);
+        // $nip_baru = (strpos($existingNip, $expectedPrefix) !== 0)
+        //     ? $this->generateNIP($role_name)
+        //     : $existingNip;
 
         //Foto Stuff
         $foto = $this->request->getFile('foto');
         $nama_foto = $pegawai['foto'];
 
-        if ($foto && $foto->isValid() && !$foto->hasMoved()) {
+        // if ($foto && $foto->isValid() && !$foto->hasMoved()) {
 
-            $ext = $foto->getClientExtension();
-            $nama_foto_baru = $nip_baru . '_' . $id . '.' . $ext;
+        //     $ext = $foto->getClientExtension();
+        //     $nama_foto_baru = $nip_baru . '_' . $id . '.' . $ext;
 
-            //delete old photo data
-            if (!empty($pegawai['foto']) && file_exists('profile/' . $pegawai['foto']) && $pegawai['foto'] !== $nama_foto_baru) {
-                unlink('profile/' . $pegawai['foto']);
-            }
+        //     //delete old photo data
+        //     if (!empty($pegawai['foto']) && file_exists('profile/' . $pegawai['foto']) && $pegawai['foto'] !== $nama_foto_baru) {
+        //         unlink('profile/' . $pegawai['foto']);
+        //     }
 
-            $foto->move('profile', $nama_foto_baru, true);
+        //     $foto->move('profile', $nama_foto_baru, true);
 
-            $nama_foto = $nama_foto_baru;
-        }
+        //     $nama_foto = $nama_foto_baru;
+        // }
 
         $pegawaiModel->update($id, [
-            'nip' => $nip_baru,
+            // 'nip' => $nip_baru,
             'nama' => $this->request->getPost('nama'),
             'jenis_kelamin' => $this->request->getPost('jenis_kelamin'),
             'alamat' => $this->request->getPost('alamat'),
@@ -439,7 +444,7 @@ class DataPegawai extends BaseController
                 'username' => $this->request->getPost('username'),
                 'password' => $password,
                 'status' => $this->request->getPost('status'),
-                'role' => $this->request->getPost('role'),
+                // 'role' => $this->request->getPost('role'),
             ])
             ->update();
 

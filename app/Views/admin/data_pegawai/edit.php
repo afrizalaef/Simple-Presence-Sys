@@ -88,10 +88,10 @@
 
             <div class="input-style-1"> <!-- Make the value current value-->
                 <label>Role</label>
-                <select name="role" class="form-control <?= ($validation->hasError('role')) ? 'is-invalid' : '' ?>">
+                <select name="role" class="form-control <?= ($validation->hasError('role')) ? 'is-invalid' : '' ?>" disabled>
                     <?php foreach ($role as $rol) : ?>
                         <option value="<?= $rol['id']; ?>"
-                            <?= ($pegawai['role_id_role'] == $rol['id']) ? 'selected' : ''; ?>>
+                            <?= ($pegawai['user_role'] == $rol['id']) ? 'selected' : ''; ?>>
                             <?= $rol['role']; ?>
                         </option>
                     <?php endforeach ?>

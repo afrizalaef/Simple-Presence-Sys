@@ -23,7 +23,7 @@
                 <td><?= $no++; ?></td>
                 <td><?= $peg['nip']; ?></td>
                 <td><?= $peg['nama']; ?></td>
-                <td><?= $peg['jabatan']; ?></td>
+                <td><?= $peg['HomeJabatan']; ?></td>
                 <td><?= $peg['lokasi_presensi']; ?></td>
                 <td>
                     <a href="<?= base_url('admin/data_pegawai/detail/' . $peg['id']); ?>" class="badge bg-primary">Detail</a>
