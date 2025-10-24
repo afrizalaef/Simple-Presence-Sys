@@ -29,7 +29,7 @@
                 <select name="jabatan" class="form-control <?= ($validation->hasError('jabatan')) ? 'is-invalid' : '' ?>">
                     <option value="">--Pilih Jabatan--</option>
                     <?php foreach ($jabatan as $jab) : ?>
-                        <option value="<?= $jab['jabatan']; ?>"><?= $jab['jabatan']; ?></option>
+                        <option value="<?= $jab['id']; ?>"><?= $jab['jabatan']; ?></option>
                     <?php endforeach ?>
                 </select>
                 <div class="invalid-feedback"><?= $validation->getError('jabatan') ?></div>
