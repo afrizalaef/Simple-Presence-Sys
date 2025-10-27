@@ -100,6 +100,7 @@ class PresensiModel extends Model
         $builder->join('info_presensi', 'info_presensi.id = pegawai.info_presensi');
         $builder->where('MONTH(tanggal_masuk)', $filter_bulan);
         $builder->where('YEAR(tanggal_masuk)', $filter_tahun);
+        $builder->where('pegawai.nama', $filter_user);
         return ($builder->get()->getResultArray());
     }
 

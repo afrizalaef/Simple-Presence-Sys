@@ -11,7 +11,7 @@ $routes->post('login', 'Login::login_action');
 
 $routes->get('logout', 'Login::logout');
 
-//Route Admin
+// --- --- Route Admin --- ---
 
 $routes->get('admin/home', 'Admin\Home::index', ['filter' => 'adminFilter']);
 $routes->get('admin/jabatan', 'Admin\Jabatan::index', ['filter' => 'adminFilter']);
@@ -58,14 +58,15 @@ $routes->get('admin/rekap_user', 'Admin\RekapPresensi::rekap_user', ['filter' =>
 $routes->get('admin/ketidakhadiran', 'Admin\Ketidakhadiran::index', ['filter' => 'adminFilter']);
 $routes->get('admin/approval_ketidakhadiran/(:segment)', 'Admin\Ketidakhadiran::approval/$1', ['filter' => 'adminFilter']);
 
-//Route Pegawai
+// --- --- Route Pegawai --- ---
 
 $routes->get('pegawai/home', 'Pegawai\Home::index', ['filter' => 'pegawaiFilter']);
 
 $routes->post('pegawai/presensi_masuk', 'Pegawai\Home::presensi_masuk', ['filter' => 'pegawaiFilter']);
 $routes->post('pegawai/presensi_masuk_aksi', 'Pegawai\Home::presensi_masuk_aksi', ['filter' => 'pegawaiFilter']);
 
-// $routes->get('pegawai/detail_user', 'Pegawai\Home::index', ['filter' => 'pegawaiFilter']);
+// $routes->get('admin/data_pegawai/detail/(:segment)', 'Admin\DataPegawai::detail/$1', ['filter' => 'adminFilter']);
+$routes->get('pegawai/detail_user', 'Pegawai\DataPegawai::detail', ['filter' => 'pegawaiFilter']);
 
 $routes->get('pegawai/rekap_presensi', 'Pegawai\RekapPresensi::index', ['filter' => 'pegawaiFilter']);
 
@@ -88,7 +89,7 @@ $routes->get('pegawai/lembur/detail/(:segment)', 'Pegawai\Lembur::detail/$1', ['
 $routes->post('pegawai/presensi_keluar/(:segment)', 'Pegawai\Home::presensi_keluar/$1', ['filter' => 'pegawaiFilter']);
 $routes->post('pegawai/presensi_keluar_aksi/(:segment)', 'Pegawai\Home::presensi_keluar_aksi/$1', ['filter' => 'pegawaiFilter']);
 
-//Route Pejabat
+// --- --- Route Pejabat --- ---
 
 $routes->get('pejabat/home', 'Pejabat\Home::index', ['filter' => 'pejabatFilter']);
 
