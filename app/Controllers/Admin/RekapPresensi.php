@@ -224,6 +224,8 @@ class RekapPresensi extends BaseController
 
     public function rekap_user()
     {
+        // dd('ouch');
+
         $presensi_model = new PresensiModel();
         $pegawai_model = new PegawaiModel();
 
@@ -232,8 +234,9 @@ class RekapPresensi extends BaseController
         $filter_user = $this->request->getVar('filter_user');
 
         //validate
-        if (isset($_GET['export']) && empty($filter_bulan) || empty($filter_tahun) || empty($filter_user)) {
+        if (isset($_GET['export']) && (empty($filter_bulan) || empty($filter_tahun) || empty($filter_user))) {
             session()->setFlashdata('error', 'Silakan pilih bulan, tahun dan user terlebih dahulu sebelum mengekspor data.');
+
             return redirect()->to(previous_url());
         }
 
@@ -317,6 +320,8 @@ class RekapPresensi extends BaseController
             'user' => $pegawai_model->findAll(),
             'selected_user' => $selected_user
         ];
+
+        // dd($filter_bulan, $filter_tahun, $filter_user);
 
         return view('admin/rekap_presensi/rekap_user', $data);
     }

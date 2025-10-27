@@ -171,7 +171,7 @@
                                     </li>
                                     <li class="divider"></li>
                                     <li>
-                                        <a href="<?= site_url('/detail_user') ?>">
+                                        <a href="<?= base_url('pegawai/detail_user'); ?>">
                                             <i class="lni lni-user"></i> View Profile
                                         </a>
                                     </li>

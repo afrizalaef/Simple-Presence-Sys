@@ -29,7 +29,7 @@
           <div class="auth-cover-wrapper bg-primary-100">
             <div class="auth-cover">
               <div class="title text-center">
-                <h1 class="text-primary mb-10">Selamat Datang di SIMAK UNU Purwokerto</h1>
+                <h1 class="text-primary mb-10">Presensi SIMAK UNU Purwokerto</h1>
                 <p class="text-medium">
                   Login dengan akun anda untuk melanjutkan
                 </p>
