@@ -172,7 +172,7 @@
                                     </li>
                                     <li class="divider"></li>
                                     <li>
-                                        <a href="#0">
+                                        <a href="<?= base_url('pejabat/detail_user'); ?>">
                                             <i class="lni lni-user"></i> View Profile
                                         </a>
                                     </li>

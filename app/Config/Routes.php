@@ -99,6 +99,7 @@ $routes->post('pejabat/presensi_combine_aksi', 'Pejabat\Home::presensi_combine_a
 $routes->get('pejabat/info_presensi/detail/(:segment)', 'Pejabat\InfoPresensi::detail/$1', ['filter' => 'pejabatFilter']);
 
 // $routes->get('pejabat/data_pejabat/detail/(:segment)', 'Pejabat\DataPejabat::detail/$1', ['filter' => 'pejabatFilter']);
+$routes->get('pejabat/detail_user', 'Pejabat\DataPegawai::detail', ['filter' => 'pejabatFilter']);
 
 $routes->get('pejabat/rekap_presensi', 'Pejabat\RekapPresensi::index', ['filter' => 'pejabatFilter']);
 
