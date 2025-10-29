@@ -19,6 +19,7 @@ class Role extends BaseController
         return view('admin/role/role', $data);
     }
 
+    // Tambah Data Role
     public function create()
     {
         $data = [

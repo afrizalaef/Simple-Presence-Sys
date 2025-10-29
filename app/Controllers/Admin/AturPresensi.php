@@ -20,7 +20,8 @@ class AturPresensi extends BaseController
         return view('admin/atur_presensi/detail', $data);
     }
 
-    public function create()
+    //Tambah Data Tanggal Libur
+    public function create() 
     {
         helper(['form']);
 
@@ -35,7 +36,7 @@ class AturPresensi extends BaseController
     {
         helper(['form']);
 
-        $rules = [ //Check if the date and name is same
+        $rules = [
             'date' => [
                 'rules' => 'required|valid_date|is_unique[holidays.date]',
                 'errors' => [

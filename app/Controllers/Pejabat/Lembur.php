@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\KetidakhadiranModel;
 
+// CURRENTLY UNUSED CONTROLLER
 class Ketidakhadiran extends BaseController
 {
     public function index()

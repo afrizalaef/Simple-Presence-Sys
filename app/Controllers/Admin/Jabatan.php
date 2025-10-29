@@ -19,6 +19,7 @@ class Jabatan extends BaseController
         return view('admin/jabatan/jabatan', $data);
     }
 
+    //Tambah Data Jabatan
     public function create()
     {
         $data = [
@@ -28,7 +29,7 @@ class Jabatan extends BaseController
         return view('admin/jabatan/create', $data);
     }
 
-    public function store() //is_unique optional?
+    public function store()
     {
         $rules = [
             'jabatan' => [

@@ -34,7 +34,7 @@ class Ketidakhadiran extends BaseController
         return view('pegawai/create_ketidakhadiran', $data);
     }
 
-    public function store() //is_unique optional?
+    public function store()
     {
         $rules = [
             'keterangan' => [
@@ -83,7 +83,7 @@ class Ketidakhadiran extends BaseController
                 $nama_file = $file->getRandomName();
                 $file->move('file_ketidakhadiran', $nama_file);
             }
-            //saving dir
+            // Direktori Penyimpanan
 
             $ketidakhadiranModel = new KetidakhadiranModel();
             $ketidakhadiranModel->insert([
@@ -113,7 +113,7 @@ class Ketidakhadiran extends BaseController
         return view('pegawai/edit_ketidakhadiran', $data);
     }
 
-    public function update($id) //FOTO REQUIRED
+    public function update($id) //FOTO REQUIRED?
     {
         $rules = [
             'keterangan' => [
@@ -181,6 +181,6 @@ class Ketidakhadiran extends BaseController
             $ketidakhadiranModel->delete($id);
         }
         session()->setFlashdata('sukses', 'Data Ajuan berhasil dihapus');
-        return redirect()->to(base_url('pegawai/ketidakhadiran'));          //ask deez
+        return redirect()->to(base_url('pegawai/ketidakhadiran'));
     }
 }

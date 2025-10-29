@@ -11,6 +11,7 @@ use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class RekapPresensi extends BaseController
 {
+    // Tampilan Hasil Presensi Harian
     public function rekap_harian()
     {
         $presensi_model = new PresensiModel();
@@ -62,7 +63,7 @@ class RekapPresensi extends BaseController
 
                 foreach ($rekap_harian as $rekap) {
 
-                    //work hour count
+                    // Hitung Jam Kerja
 
                     $timestamp_jam_masuk = strtotime($rekap['tanggal_masuk'] . $rekap['jam_masuk']);
                     $timestamp_jam_keluar = strtotime($rekap['tanggal_keluar'] . $rekap['jam_keluar']);
@@ -71,7 +72,7 @@ class RekapPresensi extends BaseController
                     $selisih -= $jam * 3600; //$selisih = $selisih - $jam
                     $menit = floor($selisih / 60);
 
-                    //late hour count
+                    // Hitung Jam Terlambat
 
                     $jam_masuk_realtime = strtotime($rekap['jam_masuk']);
                     $jam_masuk_kantor = strtotime($rekap['jam_masuk_kantor']);
@@ -92,7 +93,7 @@ class RekapPresensi extends BaseController
                     $rows++;
                 }
 
-                // redirect output to client browser : TLDR Print
+                // Pindah Output ke Klien Browser : TLDR Script Print(?)
                 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
                 header('Content-Disposition: attachment;filename="rekap_presensi_harian.xlsx"');
                 header('Cache-Control: max-age=0');
@@ -115,6 +116,7 @@ class RekapPresensi extends BaseController
         return view('admin/rekap_presensi/rekap_harian', $data);
     }
 
+    // Tampilan Hasil Presensi Bulanan
     public function rekap_bulanan()
     {
         $presensi_model = new PresensiModel();
@@ -168,7 +170,7 @@ class RekapPresensi extends BaseController
 
                 foreach ($rekap_bulanan as $rekap) {
 
-                    //work hour count
+                    // Hitung Jam Kerja
 
                     $timestamp_jam_masuk = strtotime($rekap['tanggal_masuk'] . $rekap['jam_masuk']);
                     $timestamp_jam_keluar = strtotime($rekap['tanggal_keluar'] . $rekap['jam_keluar']);
@@ -177,7 +179,7 @@ class RekapPresensi extends BaseController
                     $selisih -= $jam * 3600; //$selisih = $selisih - $jam
                     $menit = floor($selisih / 60);
 
-                    //late hour count
+                    // Hitung Jam Terlambat
 
                     $jam_masuk_realtime = strtotime($rekap['jam_masuk']);
                     $jam_masuk_kantor = strtotime($rekap['jam_masuk_kantor']);
@@ -198,7 +200,7 @@ class RekapPresensi extends BaseController
                     $rows++;
                 }
 
-                // redirect output to client browser : TLDR Print
+                // Pindah Output ke Klien Browser : TLDR Print
                 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
                 header('Content-Disposition: attachment;filename="rekap_presensi_bulanan.xlsx"');
                 header('Cache-Control: max-age=0');
@@ -222,9 +224,9 @@ class RekapPresensi extends BaseController
         return view('admin/rekap_presensi/rekap_bulanan', $data);
     }
 
+    // Tampilan Rekap Presensi Per-User
     public function rekap_user()
     {
-        // dd('ouch');
 
         $presensi_model = new PresensiModel();
         $pegawai_model = new PegawaiModel();
@@ -252,7 +254,7 @@ class RekapPresensi extends BaseController
             $rekap_user = $presensi_model->rekap_user();
         }
 
-        // if ($filter_user) {
+        // Format Export Excel
 
         if ($filter_user && isset($_GET['export'])) {
             $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
@@ -272,7 +274,10 @@ class RekapPresensi extends BaseController
 
             $row = 7;
             $no = 1;
+
             foreach ($rekap_user as $rekap) {
+
+                // Hitung Jam Kerja
                 $timestamp_jam_masuk = strtotime($rekap['tanggal_masuk'] . ' ' . $rekap['jam_masuk']);
                 $timestamp_jam_keluar = strtotime($rekap['tanggal_keluar'] . ' ' . $rekap['jam_keluar']);
                 $selisih = $timestamp_jam_keluar - $timestamp_jam_masuk;
@@ -280,6 +285,7 @@ class RekapPresensi extends BaseController
                 $selisih -= $jam * 3600;
                 $menit = floor($selisih / 60);
 
+                // Hitung Jam Terlambat
                 $jam_masuk_realtime = strtotime($rekap['jam_masuk']);
                 $jam_masuk_kantor = strtotime($rekap['jam_masuk_kantor']);
                 $selisih_terlambat = $jam_masuk_realtime - $jam_masuk_kantor;
@@ -303,6 +309,7 @@ class RekapPresensi extends BaseController
             $sheet->getStyle('A1:H1')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
             $sheet->getStyle('A6:H6')->getAlignment()->setHorizontal(\PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER);
 
+            //Output Print
             header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
             header('Content-Disposition: attachment;filename="rekap_presensi_user.xlsx"');
             header('Cache-Control: max-age=0');

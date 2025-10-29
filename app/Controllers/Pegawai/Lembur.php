@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Models\KetidakhadiranModel; //change to lembur model?
 use CodeIgniter\HTTP\ResponseInterface;
 
+// METHOD LEMBUR DISABLED - MAYHAPS UNUSED CONTROLLER
 class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (return already fixed, -minus table)
 {
     function __construct() //filler when empty -> set_value

@@ -12,6 +12,8 @@ use App\Models\RoleModel;
 
 class DataPegawai extends BaseController
 {
+    //Menampilkan Detail Data Pegawai
+
     public function detail($id = null)
     {
         $pegawaiModel = new PegawaiModel();
@@ -19,8 +21,6 @@ class DataPegawai extends BaseController
         if ($id == null) {
             $id = session()->get('id_pegawai');
         }
-
-        // dd($id);
 
         if (!$id) {
             return redirect()->to('/login')->with('error', 'Silahkan Login Terlebih Dahulu');

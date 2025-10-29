@@ -20,8 +20,6 @@ class DataPegawai extends BaseController
             $id = session()->get('id_pegawai');
         }
 
-        // dd($id);
-
         if (!$id) {
             return redirect()->to('/login')->with('error', 'Silahkan Login Terlebih Dahulu');
         }

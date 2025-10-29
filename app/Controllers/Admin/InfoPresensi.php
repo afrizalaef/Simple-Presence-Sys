@@ -35,6 +35,7 @@ class InfoPresensi extends BaseController
         return view('admin/info_presensi/detail', $data);
     }
 
+    //Tambah Info Lokasi Presensi (Info Presensi = Lokasi Presensi)
     public function create()
     {
         $data = [
@@ -44,7 +45,7 @@ class InfoPresensi extends BaseController
         return view('admin/info_presensi/create', $data);
     }
 
-    public function store() //is_unique optional?
+    public function store()
     {
         $rules = [
             'nama_lokasi' => [
