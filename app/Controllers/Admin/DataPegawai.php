@@ -13,7 +13,7 @@ use App\Models\RoleModel;
 class DataPegawai extends BaseController
 {
 
-    function __construct() //filler when empty -> set_value
+    function __construct()
     {
         helper(['url', 'form']);
     }
@@ -22,7 +22,7 @@ class DataPegawai extends BaseController
     {
         $pegawaiModel = new PegawaiModel();
 
-        // $data = [                                    //Old Data
+        // $data = [                                    //Old Data - UNUSED
         //     'title' => 'Data Pegawai',
         //     'pegawai' => $pegawaiModel->findAll()
         // ];
@@ -69,6 +69,7 @@ class DataPegawai extends BaseController
         return view('admin/data_pegawai/detail', $data);
     }
 
+    //Tambah Data Pegawai
     public function create()
     {
         $info_presensi = new InfoPresensiModel();
@@ -85,6 +86,7 @@ class DataPegawai extends BaseController
         return view('admin/data_pegawai/create', $data);
     }
 
+    //Buat NIP (UUID) Untuk Pegawai sebagai Pembeda + Akurasi Referensi Direktori Foto
     public function generateNIP($role)
     {
         //cari prefix yg sesuai
@@ -109,12 +111,11 @@ class DataPegawai extends BaseController
         return $prefix . '-' . str_pad($nip_number, 3, '0', STR_PAD_LEFT);
     }
 
-    public function store() //is_unique optional?
+    public function store()
     {
-        // dd($this->request->getPost('jabatan'));
         $rules = [
             'nama' => [
-                'rules' => 'required|is_unique[pegawai.nama]', //formerly [jabatan.jabatan]
+                'rules' => 'required|is_unique[pegawai.nama]',
                 'errors' => [
                     'required' => "Nama Pegawai Wajib Diisi",
                     'is_unique' => "Nama Pegawai Sudah Ada"
@@ -258,7 +259,8 @@ class DataPegawai extends BaseController
         return redirect()->to(base_url('admin/data_pegawai'));
     }
 
-    public function edit($id) //Edit Weekend
+    //Role tidak boleh diganti saat edit (yakali sudden promotion)
+    public function edit($id)
     {
         $info_presensi = new InfoPresensiModel();
         $jabatan_model = new JabatanModel();

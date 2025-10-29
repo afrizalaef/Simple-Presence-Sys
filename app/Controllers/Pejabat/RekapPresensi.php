@@ -24,6 +24,7 @@ class RekapPresensi extends BaseController
 
         if ($filter_tanggal) {
 
+            // Format Tabel Excel
             if (isset($_GET['export'])) {
                 $rekap_presensi = $presensiModel->rekap_presensi_pegawai_filter($filter_tanggal);
 
@@ -73,7 +74,7 @@ class RekapPresensi extends BaseController
 
                 foreach ($rekap_presensi as $rekap) {
 
-                    //work hour count
+                    // Hitung Jam Kerja
 
                     $timestamp_jam_masuk = strtotime($rekap['tanggal_masuk'] . $rekap['jam_masuk']);
                     $timestamp_jam_keluar = strtotime($rekap['tanggal_keluar'] . $rekap['jam_keluar']);
@@ -82,7 +83,7 @@ class RekapPresensi extends BaseController
                     $selisih -= $jam * 3600; //$selisih = $selisih - $jam
                     $menit = floor($selisih / 60);
 
-                    //late hour count
+                    // Hitung Jam Terlambat
 
                     $jam_masuk_realtime = strtotime($rekap['jam_masuk']);
                     $jam_masuk_kantor = strtotime($rekap['jam_masuk_kantor']);
@@ -128,7 +129,7 @@ class RekapPresensi extends BaseController
                 //entire border
                 $activeWorksheet->getStyle('A5:H' . $dataEndRow)->applyFromArray($borderStyle);
 
-                // redirect output to client browser : TLDR Print
+                // redirect output ke client browser : TLDR Print
                 header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
                 header('Content-Disposition: attachment;filename="rekap_presensi_pejabat.xlsx"');
                 header('Cache-Control: max-age=0');

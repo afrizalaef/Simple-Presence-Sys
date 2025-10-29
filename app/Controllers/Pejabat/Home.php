@@ -12,7 +12,7 @@ use Config\App;
 
 class Home extends BaseController
 {
-    public function index() //Tampilan Pegawai
+    public function index() //Tampilan Home Pegawai
     {
         $info_presensi = new InfoPresensiModel();
         $pegawai_model = new PegawaiModel();
@@ -37,8 +37,8 @@ class Home extends BaseController
 
     }
 
-
-    // public function index() //Tampilan Admin, maybe after absen
+    // 
+    // public function index()
     // {
     //     $pegawai_model = new PegawaiModel();
     //     $presensi_model = new PresensiModel();
@@ -163,7 +163,7 @@ class Home extends BaseController
     //     return redirect()->to(base_url('pejabat/home'));
     // }
 
-    public function presensi_combine() //method to capture presence inputs -- CURRENTLY HERE --
+    public function presensi_combine() //method mengambil input presensi (Absen Masuk+Keluar)
     {
         $latitude_pegawai = (float) $this->request->getPost('latitude_pegawai');
         $latitude_kantor = (float) $this->request->getPost('latitude_kantor');
@@ -176,7 +176,7 @@ class Home extends BaseController
         $km = $mil * 1.609344;
         $jarak_meter = floor($km * 1000);
 
-        //radius turned : off
+        // Radius Turned : Off
         // if ($jarak_meter > $radius) {
         //     session()->setFlashdata('gagal', 'Diluar radius kantor');
         //     return redirect()->to(base_url('pejabat/home'));
@@ -194,7 +194,7 @@ class Home extends BaseController
         // }
     }
 
-    public function presensi_combine_aksi() //change foto name later
+    public function presensi_combine_aksi() //Halaman Input Presensi / Webcam (Masuk+Keluar)
     {
         $request = \Config\Services::request();
         $id_pegawai = $request->getPost('id_pegawai'); // <<
@@ -260,7 +260,7 @@ class Home extends BaseController
         $foto_masuk = str_replace('data:image/jpeg;base64', '', $foto_masuk);
         $foto_masuk = base64_decode($foto_masuk);
 
-        //format file upload foto
+        //Format file upload foto
         $foto_dir = 'uploads/' . $id_pegawai . '_' . time() . '.jpg';
         $nama_foto = $id_pegawai . '_' . time() . '.jpg';
         file_put_contents($foto_dir, $foto_masuk);

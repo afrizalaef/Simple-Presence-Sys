@@ -20,8 +20,6 @@ class Home extends BaseController
         $id_pegawai = session()->get('id_pegawai');
         $pegawai = $pegawai_model->where('id', $id_pegawai)->first();
 
-
-
         // dd($id_pegawai);
         // $substitute = $info_presensi->where('id', $pegawai['info_presensi'])->first();
 
@@ -34,11 +32,10 @@ class Home extends BaseController
             'ambil_presensi_masuk' => $presensi_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->first()
         ];
 
-        return view('pegawai/home', $data); //ambil data diatas
-
+        return view('pegawai/home', $data);
     }
 
-    public function presensi_masuk() //method to capture presence inputs
+    public function presensi_masuk() //Method mengambil input presensi
     {
         $latitude_pegawai = (float) $this->request->getPost('latitude_pegawai');
         $latitude_kantor = (float) $this->request->getPost('latitude_kantor');
@@ -67,7 +64,7 @@ class Home extends BaseController
         // }
     }
 
-    public function presensi_masuk_aksi() //change foto name
+    public function presensi_masuk_aksi() //Load Page Webcam
     {
         $request = \Config\Services::request();
         $id_pegawai = $request->getPost('id_pegawai'); // <<
@@ -75,7 +72,8 @@ class Home extends BaseController
         $jam_masuk = $request->getPost('jam_masuk');
         $foto_masuk = $request->getPost('foto_masuk');
 
-        // NEW Check if this employee is allowed on weekend, 
+        // NEW Check if this employee is allowed on weekend,
+
         // Get Pegawai Data
         $pegawaiModel = new \App\Models\PegawaiModel();
         $pegawai = $pegawaiModel->find($id_pegawai);
@@ -118,6 +116,8 @@ class Home extends BaseController
             }
         }
 
+        // Cancelled - Presensi dalam Hari Libur Khusus Pegawai Tertentu
+
         // $isHoliday = $holidayModel //old function
         //     ->where('date', $tanggal_masuk)
         //     ->countAllResults() > 0;
@@ -148,7 +148,7 @@ class Home extends BaseController
         return redirect()->to(base_url('pegawai/home'));
     }
 
-    public function presensi_keluar($id) //method to capture presence inputs
+    public function presensi_keluar($id) // Method ambil input presensi keluar
     {
         $latitude_pegawai = (float) $this->request->getPost('latitude_pegawai');
         $latitude_kantor = (float) $this->request->getPost('latitude_kantor');
@@ -161,7 +161,7 @@ class Home extends BaseController
         $km = $mil * 1.609344;
         $jarak_meter = floor($km * 1000);
 
-        //radius probbly here
+        // Config Radius
         // if ($jarak_meter > $radius) {
         //     session()->setFlashdata('gagal', 'Diluar radius kantor');
         //     return redirect()->to(base_url('pegawai/home'));
@@ -177,7 +177,7 @@ class Home extends BaseController
         // }
     }
 
-    public function presensi_keluar_aksi($id) //nt_chcked
+    public function presensi_keluar_aksi($id) // Page Webcam
     {
         $request = \Config\Services::request();
         $tanggal_keluar = $request->getPost('tanggal_keluar');
