@@ -51,7 +51,7 @@ final class SiteURIFactory
     public function createFromString(string $uri): SiteURI
     {
         // Validate URI
-        if (filter_var($uri, FILTER_VALIDATE_URL) === false) {
+        if (filter_var($uri, FILTER_VALIDATE_URL) === false && filter_var(str_replace('_', '-', $uri), FILTER_VALIDATE_URL) === false) {
             throw HTTPException::forUnableToParseURI($uri);
         }
 
