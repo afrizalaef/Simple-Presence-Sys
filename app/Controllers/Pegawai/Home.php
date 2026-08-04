@@ -3,9 +3,9 @@
 namespace App\Controllers\Pegawai;
 
 use App\Controllers\BaseController;
-use App\Models\InfoPresensiModel;
-use App\Models\PegawaiModel;
-use App\Models\PresensiModel;
+use App\Models\AttendanceInfoModel;
+use App\Models\EmployeeModel;
+use App\Models\AttendanceModel;
 use CodeIgniter\HTTP\ResponseInterface;
 use Config\App;
 
@@ -13,12 +13,12 @@ class Home extends BaseController
 {
     public function index() //table
     {
-        $info_presensi = new InfoPresensiModel();
-        $pegawai_model = new PegawaiModel();
-        $presensi_model = new PresensiModel();
+        $attendance_info = new AttendanceInfoModel();
+        $employee_model = new EmployeeModel();
+        $attendance_model = new AttendanceModel();
 
         $id_pegawai = session()->get('id_pegawai');
-        $pegawai = $pegawai_model->where('id', $id_pegawai)->first();
+        $pegawai = $employee_model->where('id', $id_pegawai)->first();
 
         // dd($id_pegawai);
         // $substitute = $info_presensi->where('id', $pegawai['info_presensi'])->first();
@@ -26,16 +26,16 @@ class Home extends BaseController
         $data = [
             'title' => 'Homepage',
             'pegawai' => $pegawai,
-            'info_presensi' => $info_presensi->where('id', $pegawai['info_presensi'])->first(), //error here man where tf
-            'cek_presensi' => $presensi_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->countAllResults(),
-            'cek_presensi_keluar' => $presensi_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->where('tanggal_keluar >', '2000-01-01')->countAllResults(),
-            'ambil_presensi_masuk' => $presensi_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->first()
+            'info_presensi' => $attendance_info->where('id', $pegawai['info_presensi'])->first(), //error here man where tf
+            'attendance_check' => $attendance_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->countAllResults(),
+            'checkout_check' => $attendance_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->where('tanggal_keluar >', '2000-01-01')->countAllResults(),
+            'current_checkin' => $attendance_model->where('id_pegawai', $id_pegawai)->where('tanggal_masuk', date('Y-m-d'))->first()
         ];
 
         return view('pegawai/home', $data);
     }
 
-    public function presensi_masuk() //Method mengambil input presensi
+    public function checkIn() //Method mengambil input presensi
     {
         $latitude_pegawai = (float) $this->request->getPost('latitude_pegawai');
         $latitude_kantor = (float) $this->request->getPost('latitude_kantor');
@@ -64,7 +64,7 @@ class Home extends BaseController
         // }
     }
 
-    public function presensi_masuk_aksi() //Load Page Webcam
+    public function checkInAction() //Load Page Webcam
     {
         $request = \Config\Services::request();
         $id_pegawai = $request->getPost('id_pegawai'); // <<
@@ -75,7 +75,7 @@ class Home extends BaseController
         // NEW Check if this employee is allowed on weekend,
 
         // Get Pegawai Data
-        $pegawaiModel = new \App\Models\PegawaiModel();
+        $pegawaiModel = new \App\Models\EmployeeModel();
         $pegawai = $pegawaiModel->find($id_pegawai);
 
         //Cek Eksistensi Data Pegawai
@@ -136,19 +136,19 @@ class Home extends BaseController
         $nama_foto = $id_pegawai . '_' . time() . '.jpg';
         file_put_contents($foto_dir, $foto_masuk);
 
-        $presensi_model = new PresensiModel();
-        $presensi_model->insert([
+        $attendance_model = new AttendanceModel();
+        $attendance_model->insert([
             'id_pegawai' => $id_pegawai,
             'tanggal_masuk' => $tanggal_masuk,
             'jam_masuk' => $jam_masuk,
             'foto_masuk' => $nama_foto
         ]);
 
-        session()->setFlashdata('sukses', 'Presensi Masuk berhasil!');
+        session()->setFlashdata('success', 'Presensi Masuk berhasil!');
         return redirect()->to(base_url('pegawai/home'));
     }
 
-    public function presensi_keluar($id) // Method ambil input presensi keluar
+    public function checkOut($id) // Method ambil input presensi keluar
     {
         $latitude_pegawai = (float) $this->request->getPost('latitude_pegawai');
         $latitude_kantor = (float) $this->request->getPost('latitude_kantor');
@@ -177,7 +177,7 @@ class Home extends BaseController
         // }
     }
 
-    public function presensi_keluar_aksi($id) // Page Webcam
+    public function checkOutAction($id) // Page Webcam
     {
         $request = \Config\Services::request();
         $tanggal_keluar = $request->getPost('tanggal_keluar');
@@ -192,14 +192,14 @@ class Home extends BaseController
         $nama_foto = $id . '_' . time() . '.jpg';
         file_put_contents($foto_dir, $foto_keluar);
 
-        $presensi_model = new PresensiModel(); //might
-        $presensi_model->update($id, [
+        $attendance_model = new AttendanceModel(); //might
+        $attendance_model->update($id, [
             'tanggal_keluar' => $tanggal_keluar,
             'jam_keluar' => $jam_keluar,
             'foto_keluar' => $nama_foto
         ]);
 
-        session()->setFlashdata('sukses', 'Presensi keluar berhasil!');
+        session()->setFlashdata('success', 'Presensi keluar berhasil!');
 
         return redirect()->to(base_url('pegawai/home'));
     }

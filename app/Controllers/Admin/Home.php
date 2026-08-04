@@ -3,9 +3,9 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
-use App\Models\KetidakhadiranModel;
-use App\Models\PegawaiModel;
-use App\Models\PresensiModel;
+use App\Models\AbsenceModel;
+use App\Models\EmployeeModel;
+use App\Models\AttendanceModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class Home extends BaseController
@@ -13,26 +13,26 @@ class Home extends BaseController
     public function index()
     {
         date_default_timezone_set('Asia/Jakarta'); ## Graph Table Stuff ##
-        $pegawai_model = new PegawaiModel();
-        $presensi_model = new PresensiModel();
-        $ketidakhadiran = new KetidakhadiranModel();
+        $employee_model = new EmployeeModel();
+        $attendance_model = new AttendanceModel();
+        $absence_model = new AbsenceModel();
 
-        // ✅ Ambil infor admin kini dari sesi
+        // ✅ Get current admin info from session
         $id_pegawai = session()->get('id_pegawai');
-        $pegawai = $pegawai_model->where('id', $id_pegawai)->first();
+        $employee = $employee_model->where('id', $id_pegawai)->first();
 
-        // ✅ Safeguard: Pegawai not found? kesini
-        if (!$pegawai) {
+        // ✅ Safeguard: Employee not found
+        if (!$employee) {
             session()->setFlashdata('error', 'Data pegawai tidak ditemukan.');
             return redirect()->to(base_url('login'));
         }
 
         $data = [
             'title' => 'Homepage',
-            'pegawai' => $pegawai,
-            'total_pegawai' => $pegawai_model->countAllResults(),
-            'total_hadir' => $presensi_model->where('tanggal_masuk', date('Y-m-d'))->countAllResults(),
-            'ketidakhadiran' => $ketidakhadiran->where('tanggal', date('Y-m-d'))->countAllResults(),
+            'pegawai' => $employee,
+            'total_employees' => $employee_model->countAllResults(),
+            'total_attendance' => $attendance_model->where('tanggal_masuk', date('Y-m-d'))->countAllResults(),
+            'total_absence' => $absence_model->where('tanggal', date('Y-m-d'))->countAllResults(),
         ];
         return view('admin/home', $data);
     }

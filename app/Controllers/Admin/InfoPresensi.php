@@ -4,7 +4,7 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
-use App\Models\InfoPresensiModel;
+use App\Models\AttendanceInfoModel;
 
 class InfoPresensi extends BaseController
 {
@@ -16,26 +16,26 @@ class InfoPresensi extends BaseController
 
     public function index()
     {
-        $infoPresensiModel = new InfoPresensiModel();
+        $attendanceInfoModel = new AttendanceInfoModel();
 
         $data = [
             'title' => 'Data Info Presensi',
-            'info_presensi' => $infoPresensiModel->findAll()
+            'info_presensi' => $attendanceInfoModel->findAll()
         ];
         return view('admin/info_presensi/info_presensi', $data);
     }
 
     public function detail($id)
     {
-        $infoPresensiModel = new InfoPresensiModel();
+        $attendanceInfoModel = new AttendanceInfoModel();
         $data = [
             'title' => 'Detail Info Presensi',
-            'info_presensi' => $infoPresensiModel->find($id),
+            'info_presensi' => $attendanceInfoModel->find($id),
         ];
         return view('admin/info_presensi/detail', $data);
     }
 
-    //Tambah Info Lokasi Presensi (Info Presensi = Lokasi Presensi)
+    // Add Attendance Location Info
     public function create()
     {
         $data = [
@@ -103,7 +103,6 @@ class InfoPresensi extends BaseController
                     'required' => "Jam Pulang Wajib Diisi"
                 ],
             ],
-
         ];
 
         if (!$this->validate($rules)) {
@@ -113,8 +112,8 @@ class InfoPresensi extends BaseController
             ];
             echo view('admin/info_presensi/create', $data);
         } else {
-            $infoPresensiModel = new InfoPresensiModel();
-            $infoPresensiModel->insert([
+            $attendanceInfoModel = new AttendanceInfoModel();
+            $attendanceInfoModel->insert([
                 'nama_lokasi' => $this->request->getPost('nama_lokasi'),
                 'alamat_lokasi' => $this->request->getPost('alamat_lokasi'),
                 'tipe_lokasi' => $this->request->getPost('tipe_lokasi'),
@@ -126,7 +125,7 @@ class InfoPresensi extends BaseController
                 'jam_pulang' => $this->request->getPost('jam_pulang'),
             ]);
 
-            session()->setFlashdata('sukses', 'Data Info Presensi berhasil ditambahkan');
+            session()->setFlashdata('success', 'Data Info Presensi berhasil ditambahkan');
 
             return redirect()->to(base_url('admin/info_presensi'));
         }
@@ -134,10 +133,10 @@ class InfoPresensi extends BaseController
 
     public function edit($id)
     {
-        $infoPresensiModel = new InfoPresensiModel();
+        $attendanceInfoModel = new AttendanceInfoModel();
         $data = [
             'title' => 'Ubah Info Presensi',
-            'info_presensi' => $infoPresensiModel->find($id),
+            'info_presensi' => $attendanceInfoModel->find($id),
             'validation' => \Config\Services::validation()
         ];
         return view('admin/info_presensi/edit', $data);
@@ -201,20 +200,19 @@ class InfoPresensi extends BaseController
                     'required' => "Jam Pulang Wajib Diisi"
                 ],
             ],
-
         ];
 
         if (!$this->validate($rules)) {
-            $infoPresensiModel = new InfoPresensiModel();
+            $attendanceInfoModel = new AttendanceInfoModel();
             $data = [
                 'title' => 'Ubah Info Presensi',
-                'info_presensi' => $infoPresensiModel->find($id),
+                'info_presensi' => $attendanceInfoModel->find($id),
                 'validation' => \Config\Services::validation()
             ];
             echo view('admin/info_presensi/edit', $data);
         } else {
-            $infoPresensiModel = new InfoPresensiModel();
-            $infoPresensiModel->update($id, [
+            $attendanceInfoModel = new AttendanceInfoModel();
+            $attendanceInfoModel->update($id, [
                 'nama_lokasi' => $this->request->getPost('nama_lokasi'),
                 'alamat_lokasi' => $this->request->getPost('alamat_lokasi'),
                 'tipe_lokasi' => $this->request->getPost('tipe_lokasi'),
@@ -226,7 +224,7 @@ class InfoPresensi extends BaseController
                 'jam_pulang' => $this->request->getPost('jam_pulang'),
             ]);
 
-            session()->setFlashdata('sukses', 'Data Info Presensi berhasil diubah');
+            session()->setFlashdata('success', 'Data Info Presensi berhasil diubah');
 
             return redirect()->to(base_url('admin/info_presensi'));
         }
@@ -234,12 +232,12 @@ class InfoPresensi extends BaseController
 
     public function delete($id)
     {
-        $infoPresensiModel = new InfoPresensiModel();
+        $attendanceInfoModel = new AttendanceInfoModel();
 
-        $info_presensi = $infoPresensiModel->find($id);
-        if ($info_presensi) {
-            $infoPresensiModel->delete($id);
-            session()->setFlashdata('sukses', 'Data Info Presensi berhasil dihapus');
+        $attendanceInfo = $attendanceInfoModel->find($id);
+        if ($attendanceInfo) {
+            $attendanceInfoModel->delete($id);
+            session()->setFlashdata('success', 'Data Info Presensi berhasil dihapus');
 
             return redirect()->to(base_url('admin/info_presensi'));
         }

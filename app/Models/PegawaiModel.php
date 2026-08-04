@@ -53,7 +53,7 @@ class PegawaiModel extends Model
     // protected $beforeDelete   = [];
     // protected $afterDelete    = [];
 
-    public function detailPegawai($id) //Important Join!!
+    public function getEmployeeDetail($id) //Important Join!!
     {
         $db = \Config\Database::connect();
         $builder = $db->table('pegawai');
@@ -74,7 +74,7 @@ class PegawaiModel extends Model
     //     return $builder->get()->getRowArray();
     // }
 
-    public function editPegawai($id) //Important Join!!
+    public function getEditEmployee($id) //Important Join!!
     {
         $db = \Config\Database::connect();
         $builder = $db->table('pegawai');

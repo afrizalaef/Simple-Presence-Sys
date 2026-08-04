@@ -3,7 +3,7 @@
 namespace App\Controllers\Pegawai;
 
 use App\Controllers\BaseController;
-use App\Models\KetidakhadiranModel; //change to lembur model?
+use App\Models\AbsenceModel; //change to lembur model?
 use CodeIgniter\HTTP\ResponseInterface;
 
 // METHOD LEMBUR DISABLED - MAYHAPS UNUSED CONTROLLER
@@ -16,7 +16,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
 
     public function index()
     {
-        $ketidakhadiranModel = new KetidakhadiranModel();
+        $ketidakhadiranModel = new AbsenceModel();
         $id_pegawai = session()->get('id_pegawai');
         $data = [
             'title' => 'Ajuan Kerja Lembur',
@@ -27,7 +27,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
 
     public function create()
     {
-        // $ketidakhadiranModel = new KetidakhadiranModel();
+        // $ketidakhadiranModel = new AbsenceModel();
         $data = [
             'title' => 'Ajukan Lembur',
             'validation' => \Config\Services::validation()
@@ -75,7 +75,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
             ];
             return view('pegawai/create_lembur', $data);
         } else {
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
 
             $file = $this->request->getFile('file');
             if ($file->getError() == 4) {
@@ -86,7 +86,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
             }
             //saving dir
 
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
             $ketidakhadiranModel->insert([
                 'id_pegawai' => $this->request->getPost('id_pegawai'),
                 'keterangan' => $this->request->getPost('keterangan'),
@@ -96,7 +96,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
                 'file' => $nama_file,
             ]);
 
-            session()->setFlashdata('sukses', 'Ajuan berhasil ditambahkan');
+            session()->setFlashdata('success', 'Ajuan berhasil ditambahkan');
 
             return redirect()->to(base_url('pegawai/lembur'));
         }
@@ -104,7 +104,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
 
     public function edit($id)
     {
-        $ketidakhadiranModel = new KetidakhadiranModel();
+        $ketidakhadiranModel = new AbsenceModel();
 
         $data = [
             'title' => 'Ubah Ajuan Lembur',
@@ -139,7 +139,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
 
         if (!$this->validate($rules)) {
 
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
             $data = [
                 'title' => 'Ubah Ajuan Perizinan',
                 'ketidakhadiran' => $ketidakhadiranModel->find($id),
@@ -148,7 +148,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
             return view('pegawai/edit_lembur', $data);
         } else {
 
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
 
             $file = $this->request->getFile('file');
             if ($file->getError() == 4) {
@@ -166,7 +166,7 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
                 'file' => $nama_file,
             ]);
 
-            session()->setFlashdata('sukses', 'Ajuan absensi berhasil diubah');
+            session()->setFlashdata('success', 'Ajuan absensi berhasil diubah');
 
             return redirect()->to(base_url('pegawai/lembur'));
         }
@@ -174,14 +174,14 @@ class Lembur extends BaseController // --- STILL BASE FROM KETIDAKHADIRAN--- (re
 
     public function delete($id) //Delete foreign / referece first then the later
     {
-        $ketidakhadiranModel = new KetidakhadiranModel();
+        $ketidakhadiranModel = new AbsenceModel();
 
         $ketidakhadiran = $ketidakhadiranModel->find($id);
         if ($ketidakhadiran) {
             $ketidakhadiranModel->where('id_pegawai', $id)->delete();
             $ketidakhadiranModel->delete($id);
         }
-        session()->setFlashdata('sukses', 'Data Ajuan berhasil dihapus');
+        session()->setFlashdata('success', 'Data Ajuan berhasil dihapus');
         return redirect()->to(base_url('pegawai/lembur'));          //ask deez
     }
 }

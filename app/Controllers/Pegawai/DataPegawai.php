@@ -4,17 +4,17 @@ namespace App\Controllers\Pegawai;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
-use App\Models\PegawaiModel;
+use App\Models\EmployeeModel;
 use App\Models\UserModel;
-use App\Models\InfoPresensiModel;
-use App\Models\JabatanModel;
+use App\Models\AttendanceInfoModel;
+use App\Models\PositionModel;
 use App\Models\RoleModel;
 
 class DataPegawai extends BaseController
 {
     public function detail($id = null)
     {
-        $pegawaiModel = new PegawaiModel();
+        $pegawaiModel = new EmployeeModel();
 
         if ($id == null) {
             $id = session()->get('id_pegawai');

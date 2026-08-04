@@ -3,7 +3,7 @@
 namespace App\Controllers\Pejabat;
 
 use App\Controllers\BaseController;
-use App\Models\KetidakhadiranModel;
+use App\Models\AbsenceModel;
 use CodeIgniter\HTTP\ResponseInterface;
 
 class Ketidakhadiran extends BaseController
@@ -15,7 +15,7 @@ class Ketidakhadiran extends BaseController
 
     public function index()
     {
-        $ketidakhadiranModel = new KetidakhadiranModel();
+        $ketidakhadiranModel = new AbsenceModel();
         $id_pegawai = session()->get('id_pegawai');
         $data = [
             'title' => 'Ketidakhadiran',
@@ -26,7 +26,7 @@ class Ketidakhadiran extends BaseController
 
     public function create()
     {
-        // $ketidakhadiranModel = new KetidakhadiranModel();
+        // $ketidakhadiranModel = new AbsenceModel();
         $data = [
             'title' => 'Ajukan Ketidakhadiran',
             'validation' => \Config\Services::validation()
@@ -74,7 +74,7 @@ class Ketidakhadiran extends BaseController
             ];
             return view('pejabat/create_ketidakhadiran', $data);
         } else {
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
 
             $file = $this->request->getFile('file');
             if ($file->getError() == 4) {
@@ -85,7 +85,7 @@ class Ketidakhadiran extends BaseController
             }
             //saving dir
 
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
             $ketidakhadiranModel->insert([
                 'id_pegawai' => $this->request->getPost('id_pegawai'),
                 'keterangan' => $this->request->getPost('keterangan'),
@@ -95,7 +95,7 @@ class Ketidakhadiran extends BaseController
                 'file' => $nama_file,
             ]);
 
-            session()->setFlashdata('sukses', 'Ajuan berhasil ditambahkan');
+            session()->setFlashdata('success', 'Ajuan berhasil ditambahkan');
 
             return redirect()->to(base_url('pejabat/ketidakhadiran'));
         }
@@ -103,7 +103,7 @@ class Ketidakhadiran extends BaseController
 
     public function edit($id)
     {
-        $ketidakhadiranModel = new KetidakhadiranModel();
+        $ketidakhadiranModel = new AbsenceModel();
 
         $data = [
             'title' => 'Ubah Ajuan Perizinan',
@@ -138,7 +138,7 @@ class Ketidakhadiran extends BaseController
 
         if (!$this->validate($rules)) {
 
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
             $data = [
                 'title' => 'Ubah Ajuan Perizinan',
                 'ketidakhadiran' => $ketidakhadiranModel->find($id),
@@ -147,7 +147,7 @@ class Ketidakhadiran extends BaseController
             return view('pejabat/edit_ketidakhadiran', $data);
         } else {
 
-            $ketidakhadiranModel = new KetidakhadiranModel();
+            $ketidakhadiranModel = new AbsenceModel();
 
             $file = $this->request->getFile('file');
             if ($file->getError() == 4) {
@@ -165,7 +165,7 @@ class Ketidakhadiran extends BaseController
                 'file' => $nama_file,
             ]);
 
-            session()->setFlashdata('sukses', 'Ajuan absensi berhasil diubah');
+            session()->setFlashdata('success', 'Ajuan absensi berhasil diubah');
 
             return redirect()->to(base_url('pejabat/ketidakhadiran'));
         }
@@ -173,14 +173,14 @@ class Ketidakhadiran extends BaseController
 
     public function delete($id) //Delete foreign / referece first then the later
     {
-        $ketidakhadiranModel = new KetidakhadiranModel();
+        $ketidakhadiranModel = new AbsenceModel();
 
         $ketidakhadiran = $ketidakhadiranModel->find($id);
         if ($ketidakhadiran) {
             $ketidakhadiranModel->where('id_pegawai', $id)->delete();
             $ketidakhadiranModel->delete($id);
         }
-        session()->setFlashdata('sukses', 'Data Ajuan berhasil dihapus');
+        session()->setFlashdata('success', 'Data Ajuan berhasil dihapus');
         return redirect()->to(base_url('pejabat/ketidakhadiran'));          //ask deez
     }
 }

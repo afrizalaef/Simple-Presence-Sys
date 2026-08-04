@@ -42,10 +42,10 @@
         <th>Total Keterlambatan</th>
     </tr>
 
-    <?php if ($rekap_harian) : ?>
+    <?php if ($daily_recap) : ?>
 
         <?php $no = 1;
-        foreach ($rekap_harian as $rekap) : ?>
+        foreach ($daily_recap as $rekap) : ?>
             <?php
 
             //work hour count

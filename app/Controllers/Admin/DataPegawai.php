@@ -4,10 +4,10 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
-use App\Models\PegawaiModel;
+use App\Models\EmployeeModel;
 use App\Models\UserModel;
-use App\Models\InfoPresensiModel;
-use App\Models\JabatanModel;
+use App\Models\AttendanceInfoModel;
+use App\Models\PositionModel;
 use App\Models\RoleModel;
 
 class DataPegawai extends BaseController
@@ -20,16 +20,11 @@ class DataPegawai extends BaseController
 
     public function index()
     {
-        $pegawaiModel = new PegawaiModel();
-
-        // $data = [                                    //Old Data - UNUSED
-        //     'title' => 'Data Pegawai',
-        //     'pegawai' => $pegawaiModel->findAll()
-        // ];
+        $employeeModel = new EmployeeModel();
 
         $data = [
             'title' => 'Data Pegawai',
-            'pegawai' => $pegawaiModel
+            'pegawai' => $employeeModel
                 ->select('pegawai.*, info_presensi.nama_lokasi AS lokasi_presensi, jabatan.jabatan AS HomeJabatan')
                 ->join('info_presensi', 'info_presensi.id = pegawai.info_presensi', 'left')
                 ->join('jabatan', 'pegawai.jabatan = jabatan.id', 'left')
@@ -41,12 +36,12 @@ class DataPegawai extends BaseController
 
     public function detail($id)
     {
-        $pegawaiModel = new PegawaiModel();
-        $info_presensi = new InfoPresensiModel();
-        $jabatan_model = new JabatanModel();
+        $employeeModel = new EmployeeModel();
+        $attendanceInfo = new AttendanceInfoModel();
+        $positionModel = new PositionModel();
         $roleModel = new RoleModel();
 
-        $pegawai = $pegawaiModel
+        $employee = $employeeModel
             ->select('pegawai.*, users.status, info_presensi.nama_lokasi AS lokasi_presensi, role.role AS nama_role, jabatan.jabatan')
             ->join('users', 'users.id_pegawai = pegawai.id', 'left')
             ->join('info_presensi', 'info_presensi.id = pegawai.info_presensi', 'left')
@@ -57,49 +52,41 @@ class DataPegawai extends BaseController
 
         $data = [
             'title' => 'Detail Pegawai',
-            'pegawai' => $pegawai,
-
-            // 'info_presensi' => $info_presensi->findAll(),
-            // 'jabatan' => $jabatan_model->orderBy('jabatan', 'ASC')->findAll(),
-            // 'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
-            // 'status' => 
-            // 'pegawai' => $pegawaiModel->detailPegawai($id), OLD pegawai
+            'pegawai' => $employee,
         ];
-        // dd($pegawai);
         return view('admin/data_pegawai/detail', $data);
     }
 
-    //Tambah Data Pegawai
+    // Add New Employee
     public function create()
     {
-        $info_presensi = new InfoPresensiModel();
-        $jabatan_model = new JabatanModel();
+        $attendanceInfo = new AttendanceInfoModel();
+        $positionModel = new PositionModel();
         $roleModel = new RoleModel();
         $data = [
             'title' => 'Tambah Data Pegawai',
-            'info_presensi' => $info_presensi->findAll(),
-            'jabatan' => $jabatan_model->orderBy('jabatan', 'ASC')->findAll(),
+            'info_presensi' => $attendanceInfo->findAll(),
+            'jabatan' => $positionModel->orderBy('jabatan', 'ASC')->findAll(),
             'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
             'validation' => \Config\Services::validation()
         ];
-        // dd($data);
         return view('admin/data_pegawai/create', $data);
     }
 
-    //Buat NIP (UUID) Untuk Pegawai sebagai Pembeda + Akurasi Referensi Direktori Foto
+    // Generate NIP (UUID) for employee as unique identifier
     public function generateNIP($role)
     {
-        //cari prefix yg sesuai
+        // Find matching prefix
         $prefixMap = [
             'Pegawai' => 'PEG',
             'Pejabat' => 'VIP',
             'Admin' => 'ADM',
         ];
 
-        $prefix = $prefixMap[$role] ?? 'UNK'; //Fallback if role not match
+        $prefix = $prefixMap[$role] ?? 'UNK'; // Fallback if role not matched
 
-        $pegawaiModel = new PegawaiModel();
-        $latest = $pegawaiModel
+        $employeeModel = new EmployeeModel();
+        $latest = $employeeModel
             ->like('nip', $prefix . '-', 'after')
             ->orderBy('id', 'DESC')
             ->first();
@@ -145,15 +132,6 @@ class DataPegawai extends BaseController
                     'required' => "Nomor Handphone Wajib Diisi"
                 ],
             ],
-            // Photo Requirement Deavtivated
-            // 'foto' => [
-            //     'rules' => 'uploaded[foto]|max_size[foto,10240]|mime_in[foto,image/png,image/jpeg,image/jpg]',
-            //     'errors' => [
-            //         'uploaded' => "File Foto Wajib Diupload",
-            //         'max_size' => "Ukuran foto melebihi 10MB",
-            //         'mime_in' => "Jenis file tidak didukung"
-            //     ],
-            // ],
             'username' => [
                 'rules' => 'required|is_unique[jabatan.jabatan]', //formerly [jabatan.jabatan]
                 'errors' => [
@@ -186,17 +164,16 @@ class DataPegawai extends BaseController
                     'required' => "Alamat Wajib Diisi"
                 ],
             ],
-
         ];
 
         if (!$this->validate($rules)) {
-            $info_presensi = new InfoPresensiModel();
-            $jabatan_model = new JabatanModel();
+            $attendanceInfo = new AttendanceInfoModel();
+            $positionModel = new PositionModel();
             $roleModel = new RoleModel();
             $data = [
                 'title' => 'Tambah Data Pegawai',
-                'info_presensi' => $info_presensi->findAll(),
-                'jabatan' => $jabatan_model->orderBy('jabatan', 'ASC')->findAll(),
+                'info_presensi' => $attendanceInfo->findAll(),
+                'jabatan' => $positionModel->orderBy('jabatan', 'ASC')->findAll(),
                 'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
                 'validation' => \Config\Services::validation()
             ];
@@ -204,16 +181,16 @@ class DataPegawai extends BaseController
             return;
         }
 
-        //Ambil Role 
+        // Get Role
         $roleModel = new RoleModel();
         $roleId = $this->request->getPost('role');
         $role_data = $roleModel->find($roleId);
         $role_name = $role_data['role'];
-        $nip_baru = $this->generateNIP($role_name);
+        $new_nip = $this->generateNIP($role_name);
 
-        $pegawaiModel = new PegawaiModel();
-        $pegawaiModel->insert([
-            'nip' => $nip_baru,
+        $employeeModel = new EmployeeModel();
+        $employeeModel->insert([
+            'nip' => $new_nip,
             'nama' => $this->request->getPost('nama'),
             'jenis_kelamin' => $this->request->getPost('jenis_kelamin'),
             'alamat' => $this->request->getPost('alamat'),
@@ -224,51 +201,49 @@ class DataPegawai extends BaseController
             'weekend_allowed' => $this->request->getPost('weekend_allowed') ? 1 : 0,
         ]);
 
-        $id_pegawai = $pegawaiModel->insertID(); // formerly nip
+        $id_pegawai = $employeeModel->insertID(); // formerly nip
 
-        $foto = $this->request->getFile('foto');
+        $photo = $this->request->getFile('foto');
 
-        if ($foto && $foto->isValid() && !$foto->hasMoved()) {
-            //take file extension
-            $ext = $foto->getClientExtension();
+        if ($photo && $photo->isValid() && !$photo->hasMoved()) {
+            // Take file extension
+            $ext = $photo->getClientExtension();
 
-            //nip+id as name
-            $nama_foto = $nip_baru . '_' . $id_pegawai . '.' . $ext;
+            // nip+id as name
+            $photo_name = $new_nip . '_' . $id_pegawai . '.' . $ext;
 
-            //file dir
-            $foto->move('profile', $nama_foto);
+            // File directory
+            $photo->move('profile', $photo_name);
 
-            //refresh db with new photo name
-            $pegawaiModel->update($id_pegawai, ['foto' => $nama_foto]);
+            // Refresh db with new photo name
+            $employeeModel->update($id_pegawai, ['foto' => $photo_name]);
         }
 
-        //save user
-
-        $userModel = new userModel();
+        // Save user
+        $userModel = new UserModel();
         $userModel->insert([
             'id_pegawai' => $id_pegawai,
             'username' => $this->request->getPost('username'),
             'password' => password_hash($this->request->getPost('password'), PASSWORD_DEFAULT),
             'status' => 'Aktif',
-            'role' => $roleId       //$this->request->getPost('role'),
-            // 'weekend_allowed' => $this->request->getPost('weekend_allowed') ? 1 : 0 //PENDING
+            'role' => $roleId
         ]);
 
-        session()->setFlashdata('sukses', 'Data Pegawai berhasil ditambahkan');
+        session()->setFlashdata('success', 'Data Pegawai berhasil ditambahkan');
 
         return redirect()->to(base_url('admin/data_pegawai'));
     }
 
-    //Role tidak boleh diganti saat edit (yakali sudden promotion)
+    // Role cannot be changed on edit
     public function edit($id)
     {
-        $info_presensi = new InfoPresensiModel();
-        $jabatan_model = new JabatanModel();
+        $attendanceInfo = new AttendanceInfoModel();
+        $positionModel = new PositionModel();
         $roleModel = new RoleModel();
-        $pegawaiModel = new PegawaiModel();
+        $employeeModel = new EmployeeModel();
 
-        //Join table
-        $pegawai = $pegawaiModel
+        // Join table
+        $employee = $employeeModel
             ->select('pegawai.*, users.username, users.password, users.status, users.role AS user_role, info_presensi.nama_lokasi AS lokasi_presensi, role.id AS role_id_role, role.role, jabatan.id AS nama_jabatan, jabatan.jabatan')
             ->join('users', 'users.id_pegawai = pegawai.id', 'left')
             ->join('info_presensi', 'info_presensi.id = pegawai.info_presensi', 'left')
@@ -279,20 +254,17 @@ class DataPegawai extends BaseController
 
         $data = [
             'title' => 'Ubah Data Pegawai',
-            'pegawai' => $pegawai,
-            // 'pegawai' => $pegawaiModel->editPegawai($id),
-            'info_presensi' => $info_presensi->findAll(),
-            'jabatan' => $jabatan_model->orderBy('jabatan', 'ASC')->findAll(),
+            'pegawai' => $employee,
+            'info_presensi' => $attendanceInfo->findAll(),
+            'jabatan' => $positionModel->orderBy('jabatan', 'ASC')->findAll(),
             'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
             'validation' => \Config\Services::validation()
         ];
 
-        // dd($data);
-
         return view('admin/data_pegawai/edit', $data);
     }
 
-    public function update($id) //FOTO REQUIRED disabled
+    public function update($id) // FOTO REQUIRED disabled
     {
         $rules = [
             'nama' => [
@@ -333,39 +305,32 @@ class DataPegawai extends BaseController
                 ],
             ],
             'username' => [
-                'rules' => 'required', //formerly [jabatan.jabatan]g - newest user.username
+                'rules' => 'required',
                 'errors' => [
                     'required' => "Username Wajib Diisi"
                 ],
             ],
-            // 'role' => [
-            //     'rules' => 'required|integer',
-            //     'errors' => [
-            //         'required' => "Role Wajib Diisi"
-            //     ],
-            // ],
             'alamat' => [
                 'rules' => 'required',
                 'errors' => [
                     'required' => "Alamat Wajib Diisi"
                 ],
             ],
-
         ];
 
         if (!$this->validate($rules)) {
 
-            $pegawaiModel = new PegawaiModel();
-            $info_presensi = new InfoPresensiModel();
-            $jabatan_model = new JabatanModel();
+            $employeeModel = new EmployeeModel();
+            $attendanceInfo = new AttendanceInfoModel();
+            $positionModel = new PositionModel();
             $roleModel = new RoleModel();
             $userModel = new UserModel();
 
             $data = [
                 'title' => 'Ubah Data Pegawai',
-                'pegawai' => $pegawaiModel->editPegawai($id),
-                'info_presensi' => $info_presensi->findAll(),
-                'jabatan' => $jabatan_model->orderBy('jabatan', 'ASC')->findAll(),
+                'pegawai' => $employeeModel->getEditEmployee($id),
+                'info_presensi' => $attendanceInfo->findAll(),
+                'jabatan' => $positionModel->orderBy('jabatan', 'ASC')->findAll(),
                 'role' => $roleModel->orderBy('role', 'ASC')->findAll(),
                 'validation' => \Config\Services::validation()
             ];
@@ -375,63 +340,30 @@ class DataPegawai extends BaseController
 
         $roleModel = new RoleModel();
         $userModel = new UserModel();
-        $pegawaiModel = new PegawaiModel();
+        $employeeModel = new EmployeeModel();
 
         $roleId = $this->request->getPost('role');
         $role_data = $roleModel->find($roleId);
 
-        // if (!$role_data) {
-        //     session()->setFlashdata('error', 'Role tidak ditemukan');
-        //     return redirect()->back()->withInput();
-        // }
-
-        // $role_name = $role_data['role'];
-
-        //Optional : Only generate new NIP if the role is changed and different prefix is needed
-        $pegawai = $pegawaiModel->find($id);
-        if (!$pegawai) {
+        // Find employee
+        $employee = $employeeModel->find($id);
+        if (!$employee) {
             session()->setFlashdata('error', 'Data pegawai tidak ditemukan');
             return redirect()->back()->withInput();
         }
 
-        // $existingNip = $pegawai['nip'];
-        // $expectedPrefix = substr($this->generateNIP($role_name), 0, 3);
-        // $nip_baru = (strpos($existingNip, $expectedPrefix) !== 0)
-        //     ? $this->generateNIP($role_name)
-        //     : $existingNip;
+        // Photo handling
+        $photo = $this->request->getFile('foto');
+        $photo_name = $employee['foto'];
 
-        //Foto Stuff
-        $foto = $this->request->getFile('foto');
-        $nama_foto = $pegawai['foto'];
-
-        // if ($foto && $foto->isValid() && !$foto->hasMoved()) {
-
-        //     $ext = $foto->getClientExtension();
-        //     $nama_foto_baru = $nip_baru . '_' . $id . '.' . $ext;
-
-        //     //delete old photo data
-        //     if (!empty($pegawai['foto']) && file_exists('profile/' . $pegawai['foto']) && $pegawai['foto'] !== $nama_foto_baru) {
-        //         unlink('profile/' . $pegawai['foto']);
-        //     }
-
-        //     $foto->move('profile', $nama_foto_baru, true);
-
-        //     $nama_foto = $nama_foto_baru;
-        // }
-
-        $pegawaiModel->update($id, [
-            // 'nip' => $nip_baru,
+        $employeeModel->update($id, [
             'nama' => $this->request->getPost('nama'),
             'jenis_kelamin' => $this->request->getPost('jenis_kelamin'),
             'alamat' => $this->request->getPost('alamat'),
             'no_hp' => $this->request->getPost('no_hp'),
             'jabatan' => $this->request->getPost('jabatan'),
             'info_presensi' => $this->request->getPost('info_presensi'),
-            'foto' => $nama_foto,
-
-            //maybe add status + role?
-
-            // 'nip' => $nip_baru
+            'foto' => $photo_name,
         ]);
 
         if ($this->request->getPost('password') == '') {
@@ -441,30 +373,29 @@ class DataPegawai extends BaseController
         }
 
         $userModel
-            ->where('id_pegawai', $id) //id_pegawai formerly nip
+            ->where('id_pegawai', $id) // id_pegawai formerly nip
             ->set([
                 'username' => $this->request->getPost('username'),
                 'password' => $password,
                 'status' => $this->request->getPost('status'),
-                // 'role' => $this->request->getPost('role'),
             ])
             ->update();
 
-        session()->setFlashdata('sukses', 'Data Pegawai berhasil diubah');
+        session()->setFlashdata('success', 'Data Pegawai berhasil diubah');
 
         return redirect()->to(base_url('admin/data_pegawai'));
     }
 
     public function delete($id)
     {
-        $pegawaiModel = new PegawaiModel();
+        $employeeModel = new EmployeeModel();
         $userModel = new UserModel();
 
-        $pegawai = $pegawaiModel->find($id);
-        if ($pegawai) {
+        $employee = $employeeModel->find($id);
+        if ($employee) {
             $userModel->where('id_pegawai', $id)->delete();
-            $pegawaiModel->delete($id);
-            session()->setFlashdata('sukses', 'Data Pegawai berhasil dihapus');
+            $employeeModel->delete($id);
+            session()->setFlashdata('success', 'Data Pegawai berhasil dihapus');
 
             return redirect()->to(base_url('admin/data_pegawai'));
         }

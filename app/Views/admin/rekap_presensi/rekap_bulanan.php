@@ -45,8 +45,8 @@
 </form>
 
 <span>Menampilkan Data:
-    <?php if ($bulan) : ?>
-        <?= date('F Y', strtotime($tahun . '-' . $bulan)) ?>
+    <?php if ($month) : ?>
+        <?= date('F Y', strtotime($year . '-' . $month)) ?>
     <?php else : ?>
         <?= date('F Y') ?>
     <?php endif; ?>
@@ -63,10 +63,10 @@
         <th>Total Keterlambatan</th>
     </tr>
 
-    <?php if ($rekap_bulanan) : ?>
+    <?php if ($monthly_recap) : ?>
 
         <?php $no = 1;
-        foreach ($rekap_bulanan as $rekap) : ?>
+        foreach ($monthly_recap as $rekap) : ?>
             <?php
 
             //work hour count

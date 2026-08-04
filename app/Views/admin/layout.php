@@ -339,7 +339,7 @@
 
         //sweetalert-success
         $(function() { //all this just for feedback popup
-            <?php if (session()->has('sukses')) { ?>
+            <?php if (session()->has('success')) { ?>
                 const Toast = Swal.mixin({
                     toast: true,
                     position: "top-end",
@@ -353,7 +353,7 @@
                 });
                 Toast.fire({
                     icon: "success",
-                    title: "<?= $_SESSION['sukses']; ?>"
+                    title: "<?= $_SESSION['success']; ?>"
                 });
             <?php } ?>
         });

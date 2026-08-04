@@ -34,10 +34,10 @@
         <th>Total Keterlambatan</th>
     </tr>
 
-    <?php if ($rekap_presensi) : ?>
+    <?php if ($attendance_recap) : ?>
 
         <?php $no = 1;
-        foreach ($rekap_presensi as $rekap) : ?>
+        foreach ($attendance_recap as $rekap) : ?>
             <?php
 
             //work hour count
