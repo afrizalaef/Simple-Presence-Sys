@@ -58,8 +58,8 @@
 
 <span>Menampilkan Data:
     <!-- also check date and user should be inputted -->
-    <?php if ($bulan) : ?>
-        <?= date('F Y', strtotime($tahun . '-' . $bulan)) ?>
+    <?php if ($month) : ?>
+        <?= date('F Y', strtotime($year . '-' . $month)) ?>
     <?php else : ?>
         <?= date('F Y') ?>
     <?php endif; ?>
@@ -76,10 +76,10 @@
         <th>Total Keterlambatan</th>
     </tr>
 
-    <?php if ($rekap_user) : ?>
+    <?php if ($user_recap) : ?>
 
         <?php $no = 1;
-        foreach ($rekap_user as $rekap) :
+        foreach ($user_recap as $rekap) :
             // if ($filter_user && $rekap['nama'] != $filter_user) continue //new
         ?>
             <?php

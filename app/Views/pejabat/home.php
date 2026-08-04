@@ -28,7 +28,7 @@
         <div class="card h-100">
             <div class="card-header text-center">Presensi Masuk & Keluar</div> <!-- Embed input mesin here?-->
 
-            <?php if ($cek_presensi < 1) : // Where does this one below go? 
+            <?php if ($attendance_check < 1) : // Where does this one below go? 
             ?>
 
                 <div class="card-body text-center">

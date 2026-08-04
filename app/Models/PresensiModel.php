@@ -22,7 +22,7 @@ class PresensiModel extends Model
         'foto_keluar'
     ];
 
-    public function rekap_harian()
+    public function daily_recap()
     {
         $db      = \Config\Database::connect();
         $builder = $db->table('presensi');
@@ -33,18 +33,18 @@ class PresensiModel extends Model
         return ($builder->get()->getResultArray());
     }
 
-    public function rekap_harian_filter($filter_tanggal)
+    public function daily_recap_filter($filter_date)
     {
         $db      = \Config\Database::connect();
         $builder = $db->table('presensi');
         $builder->select('presensi.*, pegawai.nama, info_presensi.jam_masuk as jam_masuk_kantor');
         $builder->join('pegawai', 'pegawai.id = presensi.id_pegawai');
         $builder->join('info_presensi', 'info_presensi.id = pegawai.info_presensi');
-        $builder->where('tanggal_masuk', $filter_tanggal);
+        $builder->where('tanggal_masuk', $filter_date);
         return ($builder->get()->getResultArray());
     }
 
-    public function rekap_bulanan()
+    public function monthly_recap()
     {
         $db      = \Config\Database::connect();
         $builder = $db->table('presensi');
@@ -56,7 +56,7 @@ class PresensiModel extends Model
         return ($builder->get()->getResultArray());
     }
 
-    public function rekap_user() //($id_pegawai = null)
+    public function user_recap() //($id_pegawai = null)
     {
         // $builder = $this->db->table('presensi')
         //     ->select('pegawai.nama', 'tanggal_masuk', 'jam_masuk', 'tanggal_keluar', 'jam_keluar', 'jam_keluar_kantor')
@@ -91,32 +91,32 @@ class PresensiModel extends Model
     //     return $builder->get()->getResultArray();
     // }
 
-    public function rekap_user_filter($filter_bulan, $filter_tahun, $filter_user)
+    public function user_recap_filter($filter_month, $filter_year, $filter_user)
     {
         $db      = \Config\Database::connect();
         $builder = $db->table('presensi');
         $builder->select('presensi.*, pegawai.nama, info_presensi.jam_masuk as jam_masuk_kantor');
         $builder->join('pegawai', 'pegawai.id = presensi.id_pegawai');
         $builder->join('info_presensi', 'info_presensi.id = pegawai.info_presensi');
-        $builder->where('MONTH(tanggal_masuk)', $filter_bulan);
-        $builder->where('YEAR(tanggal_masuk)', $filter_tahun);
+        $builder->where('MONTH(tanggal_masuk)', $filter_month);
+        $builder->where('YEAR(tanggal_masuk)', $filter_year);
         $builder->where('pegawai.nama', $filter_user);
         return ($builder->get()->getResultArray());
     }
 
-    public function rekap_bulanan_filter($filter_bulan, $filter_tahun)
+    public function monthly_recap_filter($filter_month, $filter_year)
     {
         $db      = \Config\Database::connect();
         $builder = $db->table('presensi');
         $builder->select('presensi.*, pegawai.nama, info_presensi.jam_masuk as jam_masuk_kantor');
         $builder->join('pegawai', 'pegawai.id = presensi.id_pegawai');
         $builder->join('info_presensi', 'info_presensi.id = pegawai.info_presensi');
-        $builder->where('MONTH(tanggal_masuk)', $filter_bulan);
-        $builder->where('YEAR(tanggal_masuk)', $filter_tahun);
+        $builder->where('MONTH(tanggal_masuk)', $filter_month);
+        $builder->where('YEAR(tanggal_masuk)', $filter_year);
         return ($builder->get()->getResultArray());
     }
 
-    public function rekap_presensi_pegawai()
+    public function employee_attendance_recap()
     {
         $id_pegawai = session()->get('id_pegawai');
         $db      = \Config\Database::connect();
@@ -128,7 +128,7 @@ class PresensiModel extends Model
         return ($builder->get()->getResultArray());
     }
 
-    public function rekap_presensi_pegawai_filter($filter_tanggal)
+    public function employee_attendance_recap_filter($filter_date)
     {
         $id_pegawai = session()->get('id_pegawai');
         $db      = \Config\Database::connect();
@@ -137,7 +137,7 @@ class PresensiModel extends Model
         $builder->join('pegawai', 'pegawai.id = presensi.id_pegawai');
         $builder->join('info_presensi', 'info_presensi.id = pegawai.info_presensi');
         $builder->where('id_pegawai', $id_pegawai);
-        $builder->where('tanggal_masuk', $filter_tanggal);
+        $builder->where('tanggal_masuk', $filter_date);
         return ($builder->get()->getResultArray());
     }
 

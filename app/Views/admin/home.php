@@ -13,7 +13,7 @@
             </div>
             <div class="content">
                 <h6 class="mb-10">Total Pegawai</h6>
-                <h3 class="text-bold mb-10"><?= $total_pegawai; ?></h3>
+                <h3 class="text-bold mb-10"><?= $total_employees; ?></h3>
             </div>
         </div>
         <!-- End Icon Cart -->
@@ -26,7 +26,7 @@
             </div>
             <div class="content">
                 <h6 class="mb-10">Kehadiran</h6>
-                <h3 class="text-bold mb-10"><?= $total_hadir; ?></h3>
+                <h3 class="text-bold mb-10"><?= $total_attendance; ?></h3>
             </div>
         </div>
         <!-- End Icon Cart -->
@@ -39,7 +39,7 @@
             </div>
             <div class="content">
                 <h6 class="mb-10">Alpha</h6>
-                <h3 class="text-bold mb-10"><?= $total_pegawai - $ketidakhadiran; ?></h3>
+                <h3 class="text-bold mb-10"><?= $total_employees - $total_absence; ?></h3>
             </div>
         </div>
         <!-- End Icon Cart -->
@@ -52,7 +52,7 @@
             </div>
             <div class="content">
                 <h6 class="mb-10">Cuti/Izin/Sakit</h6>
-                <h3 class="text-bold mb-10"><?= $ketidakhadiran; ?></h3>
+                <h3 class="text-bold mb-10"><?= $total_absence; ?></h3>
             </div>
         </div>
         <!-- End Icon Cart -->

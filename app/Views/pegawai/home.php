@@ -28,7 +28,7 @@
         <div class="card h-100">
             <div class="card-header text-center">Presensi Masuk</div> <!-- Embed input mesin here?-->
 
-            <?php if ($cek_presensi < 1) : ?>
+            <?php if ($attendance_check < 1) : ?>
 
                 <div class="card-body text-center">
                     <div class="fw-bold"><?= date('d F Y') ?></div>
@@ -76,11 +76,11 @@
         <div class="card h-100">
             <div class="card-header text-center">Presensi Keluar</div>
 
-            <?php if ($cek_presensi < 1) : ?>
+            <?php if ($attendance_check < 1) : ?>
                 <div class="card body">
                     <h5 class="text-center">Anda belum melakukan presensi masuk</h5>
                 </div>
-            <?php elseif ($cek_presensi_keluar > 0) : ?>
+            <?php elseif ($checkout_check > 0) : ?>
                 <div class="card body">
                     <h5 class="text-center">Anda telah melakukan presensi keluar</h5>
                 </div>
@@ -94,7 +94,7 @@
                         <div>:</div>
                         <div id="detik-keluar"></div>
                     </div>
-                    <form method="POST" action="<?= base_url('pegawai/presensi_keluar/' . $ambil_presensi_masuk['id']); ?>">
+                    <form method="POST" action="<?= base_url('pegawai/presensi_keluar/' . $current_checkin['id']); ?>">
 
                         <?php
                         if ($info_presensi['zona_waktu'] == 'WIB') {

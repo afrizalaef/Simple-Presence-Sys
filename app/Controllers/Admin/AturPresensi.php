@@ -67,7 +67,7 @@ class AturPresensi extends BaseController
                 'is_national' => $this->request->getPost('is_national') ? 1 : 0
             ]);
 
-            session()->setFlashdata('sukses', 'Data Libur berhasil ditambahkan');
+            session()->setFlashdata('success', 'Data Libur berhasil ditambahkan');
 
             return redirect()->to('admin/atur_presensi');
         }
@@ -130,7 +130,7 @@ class AturPresensi extends BaseController
                 'is_national' => $this->request->getPost('is_national') ? 1 : 0
             ]);
 
-            session()->setFlashdata('sukses', 'Data Libur berhasil ditambahkan');
+            session()->setFlashdata('success', 'Data Libur berhasil diubah');
 
             return redirect()->to('admin/atur_presensi');
         }
@@ -142,7 +142,7 @@ class AturPresensi extends BaseController
 
         $model->delete($id);
 
-        session()->setFlashdata('sukses', 'Data Libur berhasil dihapus');
+        session()->setFlashdata('success', 'Data Libur berhasil dihapus');
 
         return redirect()->to('admin/atur_presensi');
     }

@@ -3,38 +3,28 @@
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
-use App\Models\PegawaiModel;
+use App\Models\EmployeeModel;
 use CodeIgniter\HTTP\ResponseInterface;
-use App\Models\PresensiModel;
+use App\Models\AttendanceModel;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class RekapPresensi extends BaseController
 {
-    // Tampilan Hasil Presensi Harian
-    public function rekap_harian()
+    // Daily Attendance Recap View
+    public function daily_recap()
     {
-        $presensi_model = new PresensiModel();
-        $filter_tanggal = $this->request->getVar('filter_tanggal');
+        $attendance_model = new AttendanceModel();
+        $filter_date = $this->request->getVar('filter_tanggal');
 
-        if (isset($_GET['export']) && empty($filter_tanggal)) {
+        if (isset($_GET['export']) && empty($filter_date)) {
             session()->setFlashdata('error', 'Silakan pilih tanggal terlebih dahulu sebelum mengekspor data.');
             return redirect()->to(previous_url());
         }
 
-        if ($filter_tanggal) {
+        if ($filter_date) {
             if (isset($_GET['export'])) {
-                $rekap_harian = $presensi_model->rekap_harian_filter($filter_tanggal);
-                $spreadsheet = new Spreadsheet();
-                $activeWorksheet = $spreadsheet->getActiveSheet();
-
-                $spreadsheet->getActiveSheet()->mergeCells('A1:H1');
-                $spreadsheet->getActiveSheet()->mergeCells('A4:B4');
-                $spreadsheet->getActiveSheet()->mergeCells('C4:E4');
-
-                $activeWorksheet->setCellValue('A1', 'Rekap Presensi Harian');
-                $activeWorksheet->setCellValue('A4', 'Tanggal : ');
-                $activeWorksheet->setCellValue('C4', $filter_tanggal);
+                $daily_recap = $attendance_model->daily_recap_filter($filter_date);
 
                 $activeWorksheet->setCellValue('A5', 'No');
                 $activeWorksheet->setCellValue('B5', 'Nama Pegawai');
@@ -61,34 +51,34 @@ class RekapPresensi extends BaseController
 
                 $activeWorksheet->setCellValue('A4', 'Tanggal');
 
-                foreach ($rekap_harian as $rekap) {
+                foreach ($daily_recap as $record) {
 
-                    // Hitung Jam Kerja
+                    // Calculate Work Hours
 
-                    $timestamp_jam_masuk = strtotime($rekap['tanggal_masuk'] . $rekap['jam_masuk']);
-                    $timestamp_jam_keluar = strtotime($rekap['tanggal_keluar'] . $rekap['jam_keluar']);
-                    $selisih = $timestamp_jam_keluar - $timestamp_jam_masuk;
-                    $jam = floor($selisih / 3600);
-                    $selisih -= $jam * 3600; //$selisih = $selisih - $jam
-                    $menit = floor($selisih / 60);
+                    $timestamp_checkin = strtotime($record['tanggal_masuk'] . $record['jam_masuk']);
+                    $timestamp_checkout = strtotime($record['tanggal_keluar'] . $record['jam_keluar']);
+                    $diff = $timestamp_checkout - $timestamp_checkin;
+                    $hours = floor($diff / 3600);
+                    $diff -= $hours * 3600;
+                    $minutes = floor($diff / 60);
 
-                    // Hitung Jam Terlambat
+                    // Calculate Late Hours
 
-                    $jam_masuk_realtime = strtotime($rekap['jam_masuk']);
-                    $jam_masuk_kantor = strtotime($rekap['jam_masuk_kantor']);
-                    $selisih_terlambat = $jam_masuk_realtime - $jam_masuk_kantor;
-                    $jam_terlambat = floor($selisih_terlambat / 3600);
-                    $selisih_terlambat -= $jam_terlambat * 3600; //$selisih = $selisih - $jam
-                    $menit_terlambat = floor($selisih_terlambat / 60);
+                    $checkin_realtime = strtotime($record['jam_masuk']);
+                    $checkin_office = strtotime($record['jam_masuk_kantor']);
+                    $diff_late = $checkin_realtime - $checkin_office;
+                    $late_hours = floor($diff_late / 3600);
+                    $diff_late -= $late_hours * 3600;
+                    $late_minutes = floor($diff_late / 60);
 
                     $activeWorksheet->setCellValue('A' . $rows, $no++);
-                    $activeWorksheet->setCellValue('B' . $rows, $rekap['nama']);
-                    $activeWorksheet->setCellValue('C' . $rows, $rekap['tanggal_masuk']);
-                    $activeWorksheet->setCellValue('D' . $rows, $rekap['jam_masuk']);
-                    $activeWorksheet->setCellValue('E' . $rows, $rekap['tanggal_keluar']);
-                    $activeWorksheet->setCellValue('F' . $rows, $rekap['jam_keluar']);
-                    $activeWorksheet->setCellValue('G' . $rows, $jam . ' jam ' . $menit . ' menit ');
-                    $activeWorksheet->setCellValue('H' . $rows, $jam_terlambat . ' jam ' . $menit_terlambat . ' menit ');
+                    $activeWorksheet->setCellValue('B' . $rows, $record['nama']);
+                    $activeWorksheet->setCellValue('C' . $rows, $record['tanggal_masuk']);
+                    $activeWorksheet->setCellValue('D' . $rows, $record['jam_masuk']);
+                    $activeWorksheet->setCellValue('E' . $rows, $record['tanggal_keluar']);
+                    $activeWorksheet->setCellValue('F' . $rows, $record['jam_keluar']);
+                    $activeWorksheet->setCellValue('G' . $rows, $hours . ' jam ' . $minutes . ' menit ');
+                    $activeWorksheet->setCellValue('H' . $rows, $late_hours . ' jam ' . $late_minutes . ' menit ');
 
                     $rows++;
                 }
@@ -102,36 +92,36 @@ class RekapPresensi extends BaseController
                 $writer = new Xlsx($spreadsheet);
                 $writer->save('php://output');
             } else {
-                $rekap_harian = $presensi_model->rekap_harian_filter($filter_tanggal);
+                $daily_recap = $attendance_model->daily_recap_filter($filter_date);
             }
         } else {
-            $rekap_harian = $presensi_model->rekap_harian();
+            $daily_recap = $attendance_model->daily_recap();
         }
         $data = [
             'title' => 'Rekap Harian',
-            'tanggal' => $filter_tanggal,
-            'rekap_harian' => $rekap_harian
+            'tanggal' => $filter_date,
+            'daily_recap' => $daily_recap
         ];
 
         return view('admin/rekap_presensi/rekap_harian', $data);
     }
 
-    // Tampilan Hasil Presensi Bulanan
-    public function rekap_bulanan()
+    // Monthly Attendance Recap View
+    public function monthly_recap()
     {
-        $presensi_model = new PresensiModel();
-        $filter_bulan = $this->request->getVar('filter_bulan');
-        $filter_tahun = $this->request->getVar('filter_tahun');
+        $attendance_model = new AttendanceModel();
+        $filter_month = $this->request->getVar('filter_bulan');
+        $filter_year = $this->request->getVar('filter_tahun');
 
-        if (isset($_GET['export']) && empty($filter_bulan && $filter_tahun)) {
+        if (isset($_GET['export']) && empty($filter_month && $filter_year)) {
             session()->setFlashdata('error', 'Silakan pilih bulan dan tahun terlebih dahulu sebelum mengekspor data.');
             return redirect()->to(previous_url());
         }
 
-        if ($filter_bulan) {
+        if ($filter_month) {
 
             if (isset($_GET['export'])) {
-                $rekap_bulanan = $presensi_model->rekap_bulanan_filter($filter_bulan, $filter_tahun);
+                $monthly_recap = $attendance_model->monthly_recap_filter($filter_month, $filter_year);
                 $spreadsheet = new Spreadsheet();
                 $activeWorksheet = $spreadsheet->getActiveSheet();
 
@@ -141,7 +131,7 @@ class RekapPresensi extends BaseController
 
                 $activeWorksheet->setCellValue('A1', 'Rekap Presensi Bulanan');
                 $activeWorksheet->setCellValue('A4', 'Bulan : ');
-                $activeWorksheet->setCellValue('C4', date('F Y', strtotime($filter_tahun . '-' . $filter_bulan)));
+                $activeWorksheet->setCellValue('C4', date('F Y', strtotime($filter_year . '-' . $filter_month)));
 
                 $activeWorksheet->setCellValue('A5', 'No');
                 $activeWorksheet->setCellValue('B5', 'Nama Pegawai');
@@ -168,7 +158,7 @@ class RekapPresensi extends BaseController
 
                 $activeWorksheet->setCellValue('A4', 'Tanggal');
 
-                foreach ($rekap_bulanan as $rekap) {
+                foreach ($monthly_recap as $rekap) {
 
                     // Hitung Jam Kerja
 
@@ -209,34 +199,34 @@ class RekapPresensi extends BaseController
                 $writer = new Xlsx($spreadsheet);
                 $writer->save('php://output');
             } else {
-                $rekap_bulanan = $presensi_model->rekap_bulanan_filter($filter_bulan, $filter_tahun);
+                $monthly_recap = $attendance_model->monthly_recap_filter($filter_month, $filter_year);
             }
         } else {
-            $rekap_bulanan = $presensi_model->rekap_bulanan();
+            $monthly_recap = $attendance_model->monthly_recap();
         }
         $data = [
             'title' => 'Rekap bulanan',
-            'bulan' => $filter_bulan,
-            'tahun' => $filter_tahun,
-            'rekap_bulanan' => $rekap_bulanan
+            'month' => $filter_month,
+            'year' => $filter_year,
+            'monthly_recap' => $monthly_recap
         ];
 
         return view('admin/rekap_presensi/rekap_bulanan', $data);
     }
 
-    // Tampilan Rekap Presensi Per-User
-    public function rekap_user()
+    // Per-User Attendance Recap View
+    public function user_recap()
     {
 
-        $presensi_model = new PresensiModel();
-        $pegawai_model = new PegawaiModel();
+        $attendance_model = new AttendanceModel();
+        $employee_model = new EmployeeModel();
 
-        $filter_bulan = $this->request->getVar('filter_bulan');
-        $filter_tahun = $this->request->getVar('filter_tahun');
+        $filter_month = $this->request->getVar('filter_bulan');
+        $filter_year = $this->request->getVar('filter_tahun');
         $filter_user = $this->request->getVar('filter_user');
 
         //validate
-        if (isset($_GET['export']) && (empty($filter_bulan) || empty($filter_tahun) || empty($filter_user))) {
+        if (isset($_GET['export']) && (empty($filter_month) || empty($filter_year) || empty($filter_user))) {
             session()->setFlashdata('error', 'Silakan pilih bulan, tahun dan user terlebih dahulu sebelum mengekspor data.');
 
             return redirect()->to(previous_url());
@@ -245,13 +235,13 @@ class RekapPresensi extends BaseController
         $selected_user = null;
 
         if ($filter_user) {
-            $selected_user = $pegawai_model->where('nama', $filter_user)->first();
+            $selected_user = $employee_model->where('nama', $filter_user)->first();
         }
 
         if ($filter_user) {
-            $rekap_user = $presensi_model->rekap_user_filter($filter_bulan, $filter_tahun, $filter_user);
+            $user_recap = $attendance_model->user_recap_filter($filter_month, $filter_year, $filter_user);
         } else {
-            $rekap_user = $presensi_model->rekap_user();
+            $user_recap = $attendance_model->user_recap();
         }
 
         // Format Export Excel
@@ -266,7 +256,7 @@ class RekapPresensi extends BaseController
             $sheet->setCellValue('A3', 'Nama Pegawai:');
             $sheet->setCellValue('B3', $selected_user ? $selected_user['nama'] : '-');
             $sheet->setCellValue('A4', 'Periode:');
-            $sheet->setCellValue('B4', date('F Y', strtotime($filter_tahun . '-' . $filter_bulan . '-01')));
+            $sheet->setCellValue('B4', date('F Y', strtotime($filter_year . '-' . $filter_month . '-01')));
 
             $sheet->fromArray(['No', 'Tanggal Masuk', 'Jam Masuk', 'Tanggal Keluar', 'Jam Keluar', 'Total Jam Kerja', 'Total Terlambat'], null, 'A6');
             $sheet->getStyle('A6:G6')->getFont()->setBold(true);
@@ -275,7 +265,7 @@ class RekapPresensi extends BaseController
             $row = 7;
             $no = 1;
 
-            foreach ($rekap_user as $rekap) {
+            foreach ($user_recap as $rekap) {
 
                 // Hitung Jam Kerja
                 $timestamp_jam_masuk = strtotime($rekap['tanggal_masuk'] . ' ' . $rekap['jam_masuk']);
@@ -321,10 +311,10 @@ class RekapPresensi extends BaseController
 
         $data = [
             'title' => 'Rekap User',
-            'bulan' => $filter_bulan,
-            'tahun' => $filter_tahun,
-            'rekap_user' => $rekap_user,
-            'user' => $pegawai_model->findAll(),
+            'month' => $filter_month,
+            'year' => $filter_year,
+            'user_recap' => $user_recap,
+            'user' => $employee_model->findAll(),
             'selected_user' => $selected_user
         ];
 

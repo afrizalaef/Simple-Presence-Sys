@@ -19,7 +19,7 @@ class Role extends BaseController
         return view('admin/role/role', $data);
     }
 
-    // Tambah Data Role
+    // Add Role
     public function create()
     {
         $data = [
@@ -53,7 +53,7 @@ class Role extends BaseController
                 'role' => $this->request->getPost('role')
             ]);
 
-            session()->setFlashdata('sukses', 'Data role berhasil ditambahkan');
+            session()->setFlashdata('success', 'Data role berhasil ditambahkan');
 
             return redirect()->to(base_url('admin/role'));
         }
@@ -96,7 +96,7 @@ class Role extends BaseController
                 'role' => $this->request->getPost('role')
             ]);
 
-            session()->setFlashdata('sukses', 'Data role berhasil diubah');
+            session()->setFlashdata('success', 'Data role berhasil diubah');
 
             return redirect()->to(base_url('admin/role'));
         }
@@ -109,7 +109,7 @@ class Role extends BaseController
         $role = $roleModel->find($id);
         if ($role) {
             $roleModel->delete($id);
-            session()->setFlashdata('sukses', 'Data role berhasil dihapus');
+            session()->setFlashdata('success', 'Data role berhasil dihapus');
 
             return redirect()->to(base_url('admin/role'));
         }

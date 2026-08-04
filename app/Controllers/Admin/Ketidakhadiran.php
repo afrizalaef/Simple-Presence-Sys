@@ -4,31 +4,30 @@ namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
-use App\Models\KetidakhadiranModel;
+use App\Models\AbsenceModel;
 
 class Ketidakhadiran extends BaseController
 {
     public function index()
     {
-        $ketidakhadiranModel = new KetidakhadiranModel();
+        $absenceModel = new AbsenceModel();
 
         $data = [
             'title' => 'Ketidakhadiran',
-            'ketidakhadiran' => $ketidakhadiranModel->findAll()
+            'ketidakhadiran' => $absenceModel->findAll()
         ];
         return view('admin/ketidakhadiran', $data);
     }
 
-    public function approval($id) //FOTO REQUIRED
+    public function approval($id)
     {
+        $absenceModel = new AbsenceModel();
 
-        $ketidakhadiranModel = new KetidakhadiranModel();
-
-        $ketidakhadiranModel->update($id, [
+        $absenceModel->update($id, [
             'status_pengajuan' => "Approved",
         ]);
 
-        session()->setFlashdata('sukses', 'Ajuan absensi telah di approve');
+        session()->setFlashdata('success', 'Ajuan absensi telah di approve');
 
         return redirect()->to(base_url('admin/ketidakhadiran'));
     }

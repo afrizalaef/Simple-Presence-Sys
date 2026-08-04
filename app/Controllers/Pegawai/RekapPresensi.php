@@ -4,7 +4,7 @@ namespace App\Controllers\Pegawai;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
-use App\Models\PresensiModel;
+use App\Models\AttendanceModel;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Style\Border;
@@ -14,19 +14,19 @@ class RekapPresensi extends BaseController
 {
     public function index()
     {
-        $presensiModel = new PresensiModel();
-        $filter_tanggal = $this->request->getVar('filter_tanggal'); // Could Be Improved - Changed To Bulan Instead (But Time didnt permit)
+        $attendance_model = new AttendanceModel();
+        $filter_date = $this->request->getVar('filter_tanggal'); // Could Be Improved - Changed To Bulan Instead (But Time didnt permit)
 
-        if (isset($_GET['export']) && empty($filter_tanggal)) {
+        if (isset($_GET['export']) && empty($filter_date)) {
             session()->setFlashdata('error', 'Silakan pilih tanggal terlebih dahulu sebelum mengekspor data.');
             return redirect()->to(previous_url());
         }
 
-        if ($filter_tanggal) {
+        if ($filter_date) {
 
             // Form Tabel
             if (isset($_GET['export'])) {
-                $rekap_presensi = $presensiModel->rekap_presensi_pegawai_filter($filter_tanggal);
+                $attendance_recap = $attendance_model->employee_attendance_recap_filter($filter_date);
 
                 $spreadsheet = new Spreadsheet();
                 $activeWorksheet = $spreadsheet->getActiveSheet();
@@ -72,7 +72,7 @@ class RekapPresensi extends BaseController
 
                 $activeWorksheet->freezePane('A6');
 
-                foreach ($rekap_presensi as $rekap) {
+                foreach ($attendance_recap as $rekap) {
 
                     // Hitung Jam Kerja
 
@@ -138,15 +138,15 @@ class RekapPresensi extends BaseController
                 $writer = new Xlsx($spreadsheet);
                 $writer->save('php://output');
             } else {
-                $rekap_presensi = $presensiModel->rekap_presensi_pegawai_filter($filter_tanggal);
+                $attendance_recap = $attendance_model->employee_attendance_recap_filter($filter_date);
             }
         } else {
-            $rekap_presensi = $presensiModel->rekap_presensi_pegawai();
+            $attendance_recap = $attendance_model->employee_attendance_recap();
         }
 
         $data = [
             'title' => 'Rekap Presensi',
-            'rekap_presensi' => $rekap_presensi
+            'attendance_recap' => $attendance_recap
         ];
         return view('pegawai/rekap_presensi', $data);
     }
