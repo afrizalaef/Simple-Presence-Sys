@@ -6,17 +6,17 @@ use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
 use App\Models\AbsenceModel;
 
-class Ketidakhadiran extends BaseController
+class Absence extends BaseController
 {
     public function index()
     {
         $absenceModel = new AbsenceModel();
 
         $data = [
-            'title' => 'Ketidakhadiran',
+            'title' => 'Absence',
             'ketidakhadiran' => $absenceModel->findAll()
         ];
-        return view('admin/ketidakhadiran', $data);
+        return view('admin/absence', $data);
     }
 
     public function approval($id)
@@ -27,8 +27,8 @@ class Ketidakhadiran extends BaseController
             'status_pengajuan' => "Approved",
         ]);
 
-        session()->setFlashdata('success', 'Ajuan absensi telah di approve');
+        session()->setFlashdata('success', 'Absence request has been approved');
 
-        return redirect()->to(base_url('admin/ketidakhadiran'));
+        return redirect()->to(base_url('admin/absence'));
     }
 }

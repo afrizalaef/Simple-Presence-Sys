@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Controllers\Pegawai;
+namespace App\Controllers\Employee;
 
 use App\Controllers\BaseController;
 use CodeIgniter\HTTP\ResponseInterface;
@@ -10,21 +10,21 @@ use App\Models\AttendanceInfoModel;
 use App\Models\PositionModel;
 use App\Models\RoleModel;
 
-class DataPegawai extends BaseController
+class EmployeeData extends BaseController
 {
     public function detail($id = null)
     {
-        $pegawaiModel = new EmployeeModel();
+        $employeeModel = new EmployeeModel();
 
         if ($id == null) {
             $id = session()->get('id_pegawai');
         }
 
         if (!$id) {
-            return redirect()->to('/login')->with('error', 'Silahkan Login Terlebih Dahulu');
+            return redirect()->to('/login')->with('error', 'Please login first');
         }
 
-        $pegawai = $pegawaiModel
+        $employee = $employeeModel
             ->select('pegawai.*, users.status, info_presensi.nama_lokasi AS lokasi_presensi, role.role AS nama_role, jabatan.jabatan')
             ->join('users', 'users.id_pegawai = pegawai.id', 'left')
             ->join('info_presensi', 'info_presensi.id = pegawai.info_presensi', 'left')
@@ -34,12 +34,10 @@ class DataPegawai extends BaseController
             ->first();
 
         $data = [
-            'title' => 'Detail Pegawai',
-            'pegawai' => $pegawai,
+            'title' => 'Employee Detail',
+            'pegawai' => $employee,
         ];
 
-        // dd($data);
-
-        return view('pegawai/detail_user', $data);
+        return view('employee/detail_user', $data);
     }
 }
