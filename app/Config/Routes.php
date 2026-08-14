@@ -14,12 +14,13 @@ $routes->get('logout', 'Login::logout');
 // --- --- Route Admin --- ---
 
 $routes->get('admin/home', 'Admin\Home::index', ['filter' => 'adminFilter']);
-$routes->get('admin/jabatan', 'Admin\Jabatan::index', ['filter' => 'adminFilter']);
-$routes->get('admin/jabatan/create', 'Admin\Jabatan::create', ['filter' => 'adminFilter']);
-$routes->post('admin/jabatan/store', 'Admin\Jabatan::store', ['filter' => 'adminFilter']);
-$routes->get('admin/jabatan/edit/(:segment)', 'Admin\Jabatan::edit/$1', ['filter' => 'adminFilter']);
-$routes->post('admin/jabatan/update/(:segment)', 'Admin\Jabatan::update/$1', ['filter' => 'adminFilter']);
-$routes->get('admin/jabatan/delete/(:segment)', 'Admin\Jabatan::delete/$1', ['filter' => 'adminFilter']);
+
+$routes->get('admin/positions', 'Admin\Position::index', ['filter' => 'adminFilter']);
+$routes->get('admin/positions/create', 'Admin\Position::create', ['filter' => 'adminFilter']);
+$routes->post('admin/positions/store', 'Admin\Position::store', ['filter' => 'adminFilter']);
+$routes->get('admin/positions/edit/(:segment)', 'Admin\Position::edit/$1', ['filter' => 'adminFilter']);
+$routes->post('admin/positions/update/(:segment)', 'Admin\Position::update/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/positions/delete/(:segment)', 'Admin\Position::delete/$1', ['filter' => 'adminFilter']);
 
 $routes->get('admin/role', 'Admin\Role::index', ['filter' => 'adminFilter']);
 $routes->get('admin/role/create', 'Admin\Role::create', ['filter' => 'adminFilter']);
@@ -28,66 +29,63 @@ $routes->get('admin/role/edit/(:segment)', 'Admin\Role::edit/$1', ['filter' => '
 $routes->post('admin/role/update/(:segment)', 'Admin\Role::update/$1', ['filter' => 'adminFilter']);
 $routes->get('admin/role/delete/(:segment)', 'Admin\Role::delete/$1', ['filter' => 'adminFilter']);
 
-$routes->get('admin/atur_presensi', 'Admin\AturPresensi::index', ['filter' => 'adminFilter']); //
-$routes->get('admin/atur_presensi/create', 'Admin\AturPresensi::create', ['filter' => 'adminFilter']);
-$routes->post('admin/atur_presensi/store', 'Admin\AturPresensi::store', ['filter' => 'adminFilter']);
-$routes->get('admin/atur_presensi/edit/(:num)', 'Admin\AturPresensi::edit/$1', ['filter' => 'adminFilter']);
-$routes->post('admin/atur_presensi/update/(:num)', 'Admin\AturPresensi::update/$1', ['filter' => 'adminFilter']);
-$routes->get('admin/atur_presensi/delete/(:num)', 'Admin\AturPresensi::delete/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_setup', 'Admin\AttendanceSetup::index', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_setup/create', 'Admin\AttendanceSetup::create', ['filter' => 'adminFilter']);
+$routes->post('admin/attendance_setup/store', 'Admin\AttendanceSetup::store', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_setup/edit/(:num)', 'Admin\AttendanceSetup::edit/$1', ['filter' => 'adminFilter']);
+$routes->post('admin/attendance_setup/update/(:num)', 'Admin\AttendanceSetup::update/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_setup/delete/(:num)', 'Admin\AttendanceSetup::delete/$1', ['filter' => 'adminFilter']);
 
-$routes->get('admin/info_presensi', 'Admin\InfoPresensi::index', ['filter' => 'adminFilter']);
-$routes->get('admin/info_presensi/create', 'Admin\InfoPresensi::create', ['filter' => 'adminFilter']);
-$routes->post('admin/info_presensi/store', 'Admin\InfoPresensi::store', ['filter' => 'adminFilter']);
-$routes->get('admin/info_presensi/edit/(:segment)', 'Admin\InfoPresensi::edit/$1', ['filter' => 'adminFilter']);
-$routes->post('admin/info_presensi/update/(:segment)', 'Admin\InfoPresensi::update/$1', ['filter' => 'adminFilter']);
-$routes->get('admin/info_presensi/delete/(:segment)', 'Admin\InfoPresensi::delete/$1', ['filter' => 'adminFilter']);
-$routes->get('admin/info_presensi/detail/(:segment)', 'Admin\InfoPresensi::detail/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_locations', 'Admin\AttendanceLocation::index', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_locations/create', 'Admin\AttendanceLocation::create', ['filter' => 'adminFilter']);
+$routes->post('admin/attendance_locations/store', 'Admin\AttendanceLocation::store', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_locations/edit/(:segment)', 'Admin\AttendanceLocation::edit/$1', ['filter' => 'adminFilter']);
+$routes->post('admin/attendance_locations/update/(:segment)', 'Admin\AttendanceLocation::update/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_locations/delete/(:segment)', 'Admin\AttendanceLocation::delete/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/attendance_locations/detail/(:segment)', 'Admin\AttendanceLocation::detail/$1', ['filter' => 'adminFilter']);
 
-$routes->get('admin/data_pegawai', 'Admin\DataPegawai::index', ['filter' => 'adminFilter']);
-$routes->get('admin/data_pegawai/create', 'Admin\DataPegawai::create', ['filter' => 'adminFilter']);
-$routes->post('admin/data_pegawai/store', 'Admin\DataPegawai::store', ['filter' => 'adminFilter']);
-$routes->get('admin/data_pegawai/edit/(:segment)', 'Admin\DataPegawai::edit/$1', ['filter' => 'adminFilter']);
-$routes->post('admin/data_pegawai/update/(:segment)', 'Admin\DataPegawai::update/$1', ['filter' => 'adminFilter']);
-$routes->get('admin/data_pegawai/delete/(:segment)', 'Admin\DataPegawai::delete/$1', ['filter' => 'adminFilter']);
-$routes->get('admin/data_pegawai/detail/(:segment)', 'Admin\DataPegawai::detail/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/employees', 'Admin\EmployeeData::index', ['filter' => 'adminFilter']);
+$routes->get('admin/employees/create', 'Admin\EmployeeData::create', ['filter' => 'adminFilter']);
+$routes->post('admin/employees/store', 'Admin\EmployeeData::store', ['filter' => 'adminFilter']);
+$routes->get('admin/employees/edit/(:segment)', 'Admin\EmployeeData::edit/$1', ['filter' => 'adminFilter']);
+$routes->post('admin/employees/update/(:segment)', 'Admin\EmployeeData::update/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/employees/delete/(:segment)', 'Admin\EmployeeData::delete/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/employees/detail/(:segment)', 'Admin\EmployeeData::detail/$1', ['filter' => 'adminFilter']);
 
-$routes->get('admin/rekap_harian', 'Admin\RekapPresensi::daily_recap', ['filter' => 'adminFilter']);
-$routes->get('admin/rekap_bulanan', 'Admin\RekapPresensi::monthly_recap', ['filter' => 'adminFilter']);
-$routes->get('admin/rekap_user', 'Admin\RekapPresensi::user_recap', ['filter' => 'adminFilter']);
+$routes->get('admin/recap/daily', 'Admin\AttendanceRecap::daily_recap', ['filter' => 'adminFilter']);
+$routes->get('admin/recap/monthly', 'Admin\AttendanceRecap::monthly_recap', ['filter' => 'adminFilter']);
+$routes->get('admin/recap/user', 'Admin\AttendanceRecap::user_recap', ['filter' => 'adminFilter']);
 
-$routes->get('admin/ketidakhadiran', 'Admin\Ketidakhadiran::index', ['filter' => 'adminFilter']);
-$routes->get('admin/approval_ketidakhadiran/(:segment)', 'Admin\Ketidakhadiran::approval/$1', ['filter' => 'adminFilter']);
+$routes->get('admin/absence', 'Admin\Absence::index', ['filter' => 'adminFilter']);
+$routes->get('admin/absence/approval/(:segment)', 'Admin\Absence::approval/$1', ['filter' => 'adminFilter']);
 
-// --- --- Route Pegawai --- ---
+// --- --- Route Employee --- ---
 
-$routes->get('pegawai/home', 'Pegawai\Home::index', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/home', 'Employee\Home::index', ['filter' => 'pegawaiFilter']);
 
-$routes->post('pegawai/presensi_masuk', 'Pegawai\Home::checkIn', ['filter' => 'pegawaiFilter']);
-$routes->post('pegawai/presensi_masuk_aksi', 'Pegawai\Home::checkInAction', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/check_in', 'Employee\Home::checkIn', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/check_in_action', 'Employee\Home::checkInAction', ['filter' => 'pegawaiFilter']);
 
-// $routes->get('admin/data_pegawai/detail/(:segment)', 'Admin\DataPegawai::detail/$1', ['filter' => 'adminFilter']);
-$routes->get('pegawai/detail_user', 'Pegawai\DataPegawai::detail', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/profile', 'Employee\EmployeeData::detail', ['filter' => 'pegawaiFilter']);
 
-$routes->get('pegawai/rekap_presensi', 'Pegawai\RekapPresensi::index', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/attendance_recap', 'Employee\AttendanceRecap::index', ['filter' => 'pegawaiFilter']);
 
-$routes->get('pegawai/ketidakhadiran', 'Pegawai\Ketidakhadiran::index', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/ketidakhadiran/create', 'Pegawai\Ketidakhadiran::create', ['filter' => 'pegawaiFilter']);
-$routes->post('pegawai/ketidakhadiran/store', 'Pegawai\Ketidakhadiran::store', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/ketidakhadiran/edit/(:segment)', 'Pegawai\Ketidakhadiran::edit/$1', ['filter' => 'pegawaiFilter']);
-$routes->post('pegawai/ketidakhadiran/update/(:segment)', 'Pegawai\Ketidakhadiran::update/$1', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/ketidakhadiran/delete/(:segment)', 'Pegawai\Ketidakhadiran::delete/$1', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/ketidakhadiran/detail/(:segment)', 'Pegawai\Ketidakhadiran::detail/$1', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/absence', 'Employee\Absence::index', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/absence/create', 'Employee\Absence::create', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/absence/store', 'Employee\Absence::store', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/absence/edit/(:segment)', 'Employee\Absence::edit/$1', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/absence/update/(:segment)', 'Employee\Absence::update/$1', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/absence/delete/(:segment)', 'Employee\Absence::delete/$1', ['filter' => 'pegawaiFilter']);
 
-$routes->get('pegawai/lembur', 'Pegawai\Lembur::index', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/lembur/create', 'Pegawai\Lembur::create', ['filter' => 'pegawaiFilter']);
-$routes->post('pegawai/lembur/store', 'Pegawai\Lembur::store', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/lembur/edit/(:segment)', 'Pegawai\Lembur::edit/$1', ['filter' => 'pegawaiFilter']);
-$routes->post('pegawai/lembur/update/(:segment)', 'Pegawai\Lembur::update/$1', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/lembur/delete/(:segment)', 'Pegawai\Lembur::delete/$1', ['filter' => 'pegawaiFilter']);
-$routes->get('pegawai/lembur/detail/(:segment)', 'Pegawai\Lembur::detail/$1', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/overtime', 'Employee\Overtime::index', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/overtime/create', 'Employee\Overtime::create', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/overtime/store', 'Employee\Overtime::store', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/overtime/edit/(:segment)', 'Employee\Overtime::edit/$1', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/overtime/update/(:segment)', 'Employee\Overtime::update/$1', ['filter' => 'pegawaiFilter']);
+$routes->get('employee/overtime/delete/(:segment)', 'Employee\Overtime::delete/$1', ['filter' => 'pegawaiFilter']);
 
-$routes->post('pegawai/presensi_keluar/(:segment)', 'Pegawai\Home::checkOut/$1', ['filter' => 'pegawaiFilter']);
-$routes->post('pegawai/presensi_keluar_aksi/(:segment)', 'Pegawai\Home::checkOutAction/$1', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/check_out/(:segment)', 'Employee\Home::checkOut/$1', ['filter' => 'pegawaiFilter']);
+$routes->post('employee/check_out_action/(:segment)', 'Employee\Home::checkOutAction/$1', ['filter' => 'pegawaiFilter']);
 
 // --- --- Route Pejabat --- ---
 
@@ -96,9 +94,6 @@ $routes->get('pejabat/home', 'Pejabat\Home::index', ['filter' => 'pejabatFilter'
 $routes->post('pejabat/presensi_combine', 'Pejabat\Home::checkIn', ['filter' => 'pejabatFilter']);
 $routes->post('pejabat/presensi_combine_aksi', 'Pejabat\Home::checkInAction', ['filter' => 'pejabatFilter']);
 
-$routes->get('pejabat/info_presensi/detail/(:segment)', 'Pejabat\InfoPresensi::detail/$1', ['filter' => 'pejabatFilter']);
-
-// $routes->get('pejabat/data_pejabat/detail/(:segment)', 'Pejabat\DataPejabat::detail/$1', ['filter' => 'pejabatFilter']);
 $routes->get('pejabat/detail_user', 'Pejabat\DataPegawai::detail', ['filter' => 'pejabatFilter']);
 
 $routes->get('pejabat/rekap_presensi', 'Pejabat\RekapPresensi::index', ['filter' => 'pejabatFilter']);
@@ -110,6 +105,3 @@ $routes->get('pejabat/ketidakhadiran/edit/(:segment)', 'Pejabat\Ketidakhadiran::
 $routes->post('pejabat/ketidakhadiran/update/(:segment)', 'Pejabat\Ketidakhadiran::update/$1', ['filter' => 'pejabatFilter']);
 $routes->get('pejabat/ketidakhadiran/delete/(:segment)', 'Pejabat\Ketidakhadiran::delete/$1', ['filter' => 'pejabatFilter']);
 $routes->get('pejabat/ketidakhadiran/detail/(:segment)', 'Pejabat\Ketidakhadiran::detail/$1', ['filter' => 'pejabatFilter']);
-
-// $routes->post('pejabat/presensi_keluar/(:segment)', 'Pejabat\Home::presensi_keluar/$1', ['filter' => 'pejabatFilter']);
-// $routes->post('pejabat/presensi_keluar_aksi/(:segment)', 'Pejabat\Home::presensi_keluar_aksi/$1', ['filter' => 'pejabatFilter']);
