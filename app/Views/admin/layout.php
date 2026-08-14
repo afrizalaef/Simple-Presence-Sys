@@ -67,7 +67,7 @@
                 </li>
 
                 <li class="nav-item mb-2">
-                    <a href="<?= base_url('admin/data_pegawai') ?>">
+                    <a href="<?= base_url('admin/employees') ?>">
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-users-group">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -79,7 +79,7 @@
                                 <path d="M3 13v-1a2 2 0 0 1 2 -2h2" />
                             </svg>
                         </span>
-                        <span class="text">Data Pegawai</span>
+                        <span class="text">Employee Data</span>
                     </a>
                 </li>
 
@@ -105,16 +105,16 @@
                     </a>
                     <ul id="master-data" class="collapse dropdown-nav">
                         <li>
-                            <a href="<?= base_url('admin/jabatan') ?>"> Data Jabatan </a>
+                            <a href="<?= base_url('admin/positions') ?>"> Positions </a>
                         </li>
                         <li>
-                            <a href="<?= base_url('admin/role'); ?>"> Data Role </a>
+                            <a href="<?= base_url('admin/role'); ?>"> Roles </a>
                         </li>
                         <li>
-                            <a href="<?= base_url('admin/atur_presensi'); ?>"> Atur Libur Presensi </a>
+                            <a href="<?= base_url('admin/attendance_setup'); ?>"> Attendance Schedule </a>
                         </li>
                         <li>
-                            <a href="<?= base_url('admin/info_presensi'); ?>"> Lokasi Presensi </a>
+                            <a href="<?= base_url('admin/attendance_locations'); ?>"> Attendance Locations </a>
                         </li>
                     </ul>
                 </li>
@@ -139,23 +139,23 @@
                                 <path d="M11 18l9 0" />
                             </svg>
                         </span>
-                        <span class="text">Rekap Presensi</span>
+                        <span class="text">Attendance Recap</span>
                     </a>
                     <ul id="ddmenu_1" class="collapse dropdown-nav">
                         <li>
-                            <a href="<?= base_url('admin/rekap_harian'); ?>"> Rekap Harian </a>
+                            <a href="<?= base_url('admin/recap/daily'); ?>"> Daily Recap </a>
                         </li>
                         <li>
-                            <a href="<?= base_url('admin/rekap_bulanan'); ?>"> Rekap Bulanan </a>
+                            <a href="<?= base_url('admin/recap/monthly'); ?>"> Monthly Recap </a>
                         </li>
                         <li>
-                            <a href="<?= base_url('admin/rekap_user'); ?>"> Rekap User </a>
+                            <a href="<?= base_url('admin/recap/user'); ?>"> User Recap </a>
                         </li>
                     </ul>
                 </li>
 
                 <li class="nav-item mb-2">
-                    <a href="<?= base_url('admin/ketidakhadiran') ?>">
+                    <a href="<?= base_url('admin/absence') ?>">
                         <span class="icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-user-x">
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
@@ -165,7 +165,7 @@
                                 <path d="M17 22l5 -5" />
                             </svg>
                         </span>
-                        <span class="text">Ketidakhadiran</span>
+                        <span class="text">Absence Requests</span>
                     </a>
                 </li>
 
