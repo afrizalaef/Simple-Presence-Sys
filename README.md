@@ -1,22 +1,18 @@
-# Simple-Presence-Sys
+# Simple Presence System
+Web-based employee attendance system for HR, built with CodeIgniter 4.
 
-An attendance system built with CodeIgniter 4.
+## Features
+- Camera-based check-in
+- [other features that are really in it]
 
-## CodeIgniter 4 Framework
+## Tech
+PHP, CodeIgniter 4, MySQL, JavaScript (Fetch API)
 
-### What is CodeIgniter?
-
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
-
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
-
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
-
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## Run locally
+1. composer install
+2. copy .env.example to .env and set your database
+3. [your migrate/seed step, if any]
+4. php spark serve
 
 ### Important Change with index.php
 
