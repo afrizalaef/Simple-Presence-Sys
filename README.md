@@ -3,7 +3,7 @@ Web-based employee attendance system for HR, built with CodeIgniter 4.
 
 ## Features
 - Camera-based check-in
-- [other features that are really in it]
+- User managerial customization
 
 ## Tech
 PHP, CodeIgniter 4, MySQL, JavaScript (Fetch API)
