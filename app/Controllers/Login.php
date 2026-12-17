@@ -58,7 +58,7 @@ class Login extends BaseController
                         case "2":
                             return redirect()->to('admin/home');
                         case "4":
-                            return redirect()->to('pegawai/home');
+                            return redirect()->to('employee/home');
                         case "3":
                             return redirect()->to('pejabat/home');
                         default:

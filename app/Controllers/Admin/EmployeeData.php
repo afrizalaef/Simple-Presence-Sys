@@ -133,7 +133,7 @@ class EmployeeData extends BaseController
                 ],
             ],
             'username' => [
-                'rules' => 'required|is_unique[jabatan.jabatan]', //formerly [jabatan.jabatan]
+                'rules' => 'required|is_unique[users.username]',
                 'errors' => [
                     'required' => "Username Wajib Diisi",
                     'is_unique' => "Username Sudah Ada Di Database"
