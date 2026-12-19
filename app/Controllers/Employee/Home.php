@@ -73,7 +73,8 @@ class Home extends BaseController
         }
 
         // Position security check
-        $position = strtolower($employee['jabatan']);
+        $positionModel = new \App\Models\PositionModel();
+        $position = strtolower($positionModel->find($employee['jabatan'])['jabatan'] ?? '');
         $isSecurity = ($position == 'security');
 
         // Weekend check, 0=Sunday, 6=Saturday
