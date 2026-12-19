@@ -1,60 +1,113 @@
 # Simple Presence System
+
 Web-based employee attendance system for HR, built with CodeIgniter 4.
 
+Employees check in and out with a webcam photo, supervisors and admins review attendance, and HR can export recaps to Excel.
+
 ## Features
-- Camera-based check-in
-- User managerial customization
+
+- Camera-based check-in and check-out (photo captured in the browser)
+- Three roles with their own dashboards: **Admin**, **Supervisor** (`Pejabat`) and **Employee** (`Pegawai`)
+- Leave, permission and sick requests with proof upload and admin approval
+- Overtime requests (employee side)
+- Holiday calendar and weekend rules, with a per-employee weekend permission
+- Attendance recap per day, per month and per user, with Excel export
+- Attendance locations shown on a map
+- Master data management: employees, positions, roles and locations
 
 ## Tech
-PHP, CodeIgniter 4, MySQL, JavaScript (Fetch API)
+
+PHP, CodeIgniter 4, MySQL / MariaDB, JavaScript (Fetch API, jQuery), Leaflet, WebcamJS, DataTables, PhpSpreadsheet, PlainAdmin (Bootstrap admin template)
 
 ## Run locally
-1. composer install
-2. copy .env.example to .env and set your database
-3. [your migrate/seed step, if any]
-4. php spark serve
 
-### Important Change with index.php
+Requirements: PHP 8.1 or higher (with `intl`, `mbstring`, `mysqlnd`), [Composer](https://getcomposer.org/), and MySQL or MariaDB.
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+1. Install dependencies:
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+   ```
+   composer install
+   ```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+2. Create the database with demo data (run it once on an empty server):
 
-### Repository Management
+   ```
+   mysql -u root -p < database/schema.sql
+   ```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+   To start over, run `DROP DATABASE simple_presence;` and import the file again.
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+3. Copy `.env.example` to `.env` and set these lines (uncomment them):
 
-### Contributing
+   ```
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
 
-We welcome contributions from the community.
+   database.default.hostname = localhost
+   database.default.database = simple_presence
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   database.default.port = 3306
+   ```
 
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
+4. Start the app:
 
-### Server Requirements
+   ```
+   php spark serve
+   ```
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+   Then open <http://localhost:8080>.
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.install.php)
+Notes:
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+- Browsers only allow camera access on `localhost` or over HTTPS.
+- Do not run `php spark migrate`. The migration files are not in sync with the models yet, so `database/schema.sql` is the source of truth for the database.
+- In production, point the web server at the `public/` folder, not the project root.
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+## Demo accounts
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+The demo data ships with four accounts. All of them use the password `Demo@12345`.
+
+| Username | Role | Dashboard |
+|---|---|---|
+| `admin` | Admin | `/admin/home` |
+| `supervisor` | Supervisor (`Pejabat`) | `/pejabat/home` |
+| `employee` | Employee (`Pegawai`) | `/employee/home` |
+| `guard` | Employee (position: Security) | `/employee/home` |
+
+These are demo credentials only. Change or delete them before using the project anywhere real.
+
+<!--
+## Screenshots
+
+Add images to docs/screenshots/ and reference them like this:
+
+![Check-in page](docs/screenshots/checkin.png)
+![Admin dashboard](docs/screenshots/dashboard.png)
+-->
+
+## Project structure
+
+```
+app/Controllers/Admin      admin pages (employees, positions, roles, locations, holidays, recap, approvals)
+app/Controllers/Pejabat    supervisor pages
+app/Controllers/Employee   employee pages (check-in/out, recap, leave and overtime requests)
+app/Models                 database models
+app/Views                  page templates
+database/schema.sql        database structure and demo data
+```
+
+Table and column names in the database are Indonesian (`pegawai` = employee, `jabatan` = position, `presensi` = attendance, `ketidakhadiran` = absence). The code depends on them, so they are kept as they are.
+
+## Known limitations
+
+- The location radius check is not enforced yet.
+- Check-in currently takes some values from the browser. Server-side time and session-based identity are planned.
+- Overtime requests have no approval flow yet.
+- Migration files are out of sync with the models (see above).
+- No API endpoints yet, so there is no integration with fingerprint machines or other systems.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
